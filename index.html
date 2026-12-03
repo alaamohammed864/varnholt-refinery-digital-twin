@@ -67,10 +67,48 @@ body.cinema-mode .top,body.cinema-mode .bottom,body.cinema-mode .breadcrumb,body
 body.cinema-mode .app{grid-template-rows:1fr}body.cinema-mode .main{position:fixed;inset:0;z-index:500}body.cinema-mode .stage{position:fixed;inset:0}body.cinema-mode #stageCanvas{width:100%;height:100%}
 body.cinema-mode{cursor:default}
 </style><style id="pid-viewer-style">
-#pidModal{position:fixed;inset:0;z-index:100100;display:none;background:#030b14ed;color:#eaf4ff;font:12px/1.4 Inter,Segoe UI,Arial,sans-serif;padding:clamp(8px,2vw,22px)}
+#pidModal{position:fixed;inset:0;z-index:100100;display:none;background:#171b20;color:#dce3e9;font:12px/1.4 "Segoe UI",Arial,sans-serif;padding:0}
 #pidModal.open{display:flex;align-items:center;justify-content:center}#pidModal *{box-sizing:border-box}
 #pidDialog{width:min(1500px,100%);height:min(94vh,1100px);background:#081827;border:1px solid #426079;border-radius:13px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 22px 70px #000b}
 .pid-head{display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #29445b;background:#0b1d2e}.pid-title{font-size:14px;font-weight:800;letter-spacing:.6px;color:#8be5ed}.pid-sub{font-size:10px;color:#9bb2c4;margin-top:3px}.pid-head .spacer{flex:1}.pid-head button,.pid-toolbar button,.pid-toolbar select{color:#edf7ff;background:#10283b;border:1px solid #395872;border-radius:7px;padding:7px 10px;cursor:pointer}.pid-toolbar{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid #1f394f;background:#0a1a29}.pid-toolbar input{min-width:180px;max-width:310px;flex:1;padding:8px 10px;background:#061320;color:#edf7ff;border:1px solid #304d65;border-radius:7px}.pid-warning{margin:10px 12px 0;padding:9px 11px;border:1px solid #805c34;background:#30271ce0;border-radius:7px;color:#ffd495;font-size:10px}.pid-legend{display:flex;gap:13px;flex-wrap:wrap;padding:8px 13px;color:#a7bece;font-size:9px;border-bottom:1px solid #20394e}.pid-legend span{display:flex;align-items:center;gap:5px}.pid-swatch{width:20px;height:9px;border:1px solid #80cbd3;border-radius:3px}.pid-viewport{overflow:auto;flex:1;min-height:0;padding:12px;background:#06111c;touch-action:pan-x pan-y}.pid-viewport svg{display:block;max-width:none;background:#071522;border:1px solid #1c3448}.pid-zone{fill:#0b1c2a;stroke:#38566c;stroke-width:1.4}.pid-zone-title{fill:#8de5ee;font-size:13px;font-weight:700}.pid-node{cursor:default}.pid-node rect.node-bg{fill:#0e2334;stroke:#27445a;stroke-width:1}.pid-node:hover rect.node-bg{stroke:#61d8e3;stroke-width:1.6}.pid-name{fill:#e7f2fa;font-size:10px;font-weight:600}.pid-id{fill:#90a9ba;font-size:8px}.pid-symbol{fill:none;stroke:#72d5df;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pid-symbol-text{fill:#b8f4f4;font-size:8px;font-weight:800;text-anchor:middle;dominant-baseline:middle}.pid-empty{display:none!important}.pid-foot{padding:7px 12px;border-top:1px solid #20394e;color:#7f9caf;font-size:9px;display:flex;justify-content:space-between;gap:8px}
+/* HYSYS-inspired process engineering workspace — full redesign */
+#hysysRibbon{display:flex;align-items:center;gap:20px;min-height:34px;padding:0 16px;background:#e1e6e9;color:#34424b;border-bottom:1px solid #b6c0c7;font-size:9px;font-weight:800;letter-spacing:.45px}#hysysRibbon .ribbon-brand{color:#1f536e;font-size:10px}#hysysRibbon .ribbon-sep{height:17px;border-left:1px solid #aab5bd}#hysysRibbon .ribbon-state{margin-left:auto;color:#795f32;font-size:8px}@media(max-width:700px){#hysysRibbon{gap:9px;overflow:auto;white-space:nowrap;font-size:8px}#hysysRibbon .ribbon-state{margin-left:0}}
+
+#pidModal.open{align-items:stretch;justify-content:stretch}
+#pidDialog{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;background:#252a30;box-shadow:none;display:flex;flex-direction:column}
+.pid-head{min-height:54px;padding:8px 18px;background:#20252b;border-bottom:1px solid #3c444c;color:#e7edf2}
+.pid-title{font-size:15px;letter-spacing:.35px;color:#f0f4f7;font-weight:700}
+.pid-sub{font-size:10px;color:#aab5be}
+.pid-head button,.pid-toolbar button,.pid-toolbar select{background:#343c44;border:1px solid #59636d;color:#edf2f5;border-radius:3px;padding:7px 11px;font-size:11px}
+.pid-toolbar{min-height:48px;padding:7px 14px;background:#2c3239;border-bottom:1px solid #48515a;gap:8px}
+.pid-toolbar input{background:#1d2329;border:1px solid #59636d;border-radius:3px;color:#f1f4f6;font-size:11px}
+.pid-warning{margin:7px 12px 0;padding:6px 10px;border-radius:2px;border:1px solid #8b7145;background:#3a3429;color:#f3d9a5;font-size:9px}
+#pidSimNav{background:#252b31;border-bottom:1px solid #49515a;padding:6px 12px;gap:4px}
+#pidSimNav button{border-radius:3px;background:#343b43;border-color:#59636d;color:#cbd4db;font-size:10px}
+#pidSimNav button.active{background:#dce5eb;border-color:#dce5eb;color:#1c2933}
+.pid-legend{background:#e9edf0;color:#3e4a53;border-color:#c0c9cf;padding:5px 13px;font-size:9px}
+.pid-swatch{border-color:#34434d}
+.pid-viewport{background:#e7ebee;padding:0;overflow:auto;flex:1;min-height:0}
+.pid-viewport svg{background-color:#f8fafb;background-image:linear-gradient(#dce2e6 1px,transparent 1px),linear-gradient(90deg,#dce2e6 1px,transparent 1px),linear-gradient(#cbd4da 1px,transparent 1px),linear-gradient(90deg,#cbd4da 1px,transparent 1px);background-size:10px 10px,10px 10px,50px 50px,50px 50px;border:0}
+.pid-zone{fill:#f4f6f7;stroke:#87949d}.pid-zone-title{fill:#27343d;font-size:14px}
+.pid-node rect.node-bg{fill:#fff;stroke:#6d7b84}.pid-name{fill:#1f2b33}.pid-id{fill:#53616a}
+.pid-symbol{stroke:#202b33;stroke-width:1.7;fill:#fff}.pid-symbol-text{fill:#202b33;font-size:8px}
+.pid-card{fill:transparent!important;stroke:transparent!important}.pid-equipment{cursor:pointer}.pid-equipment:hover .pid-card{fill:#dcebf4!important;stroke:#367ba4!important}
+.pid-equip-tag{fill:#202b33;font-size:10px;font-weight:800}.pid-equip-name{fill:#26343d;font-size:10px;font-weight:700}.pid-equip-src,.pid-model-id{fill:#58666f;font-size:8px}
+.pid-inst{fill:#fff;stroke:#26343d;stroke-width:1.4}.pid-inst-code,.pid-inst-num{fill:#26343d;font-size:7px}.pid-signal{stroke:#58666f;stroke-dasharray:3 2;fill:none}
+.pid-flow path{stroke-width:2.4;fill:none}.pid-line-tag{font-size:8px;font-weight:700;paint-order:stroke;stroke:#f8fafb;stroke-width:3px;stroke-linejoin:round}
+.pid-foot{background:#252b31;color:#b7c1c9;border-top:1px solid #49515a;padding:7px 13px}
+#pidModal.sim-mode #pidSimWorkspace{background:#20262c;color:#e7edf2}
+#pidSimList,#pidSimCenter,#pidSimDetail{background:#252c33;color:#e2e9ee;border-color:#47515a}
+#pidSimList h3,#pidSimCenter h3,#pidSimDetail h3{color:#c6d5df}
+#pidSimList button{background:#303840;border-color:#4c5862;color:#e2e9ee;border-radius:3px}
+#pidSimList button.active{background:#dce6ec;color:#1d2b34;border-color:#dce6ec}
+.psim-kpi,.psim-field{background:#303840;border-color:#4a5660;border-radius:3px}
+.psim-kpi small,.psim-field label{color:#b4c0c8}.psim-kpi b{color:#f2f5f7}
+.psim-field input{background:#1d242a;border-color:#59656e;color:#fff;border-radius:2px}
+.psim-table td,.psim-table th{border-color:#46515a}.psim-table td{color:#e1e8ed}.psim-table th{color:#aebbc4}
+.psim-note{border-radius:2px}
+@media(max-width:700px){#pidDialog{height:100%;width:100%}.pid-toolbar{flex-wrap:wrap}.pid-warning{max-height:54px;overflow:auto}}
 @media(max-width:700px){.pid-head{padding:8px}.pid-title{font-size:11px}.pid-toolbar{flex-wrap:wrap}.pid-toolbar input{max-width:none;min-width:120px}.pid-warning{font-size:9px}.pid-legend{gap:7px;font-size:8px}}
 </style><style id="walk-v2-style">
 #stageCanvas,#stageCanvas canvas{touch-action:none;user-select:none;-webkit-user-select:none}
@@ -172,7 +210,7 @@ function flyToEquipmentTour(zid,gid,previousCenter=null,duration=2600){
  camera.near=.1;camera.far=10000;camera.updateProjectionMatrix();controls.minDistance=5;controls.maxDistance=2500;
  smoothCameraPathTo(approach,target,duration,arc);selectZone(zid,gid,false);equipLabels.forEach(o=>o.visible=o.userData.groupId===gid);return true;
 }
-window.selectZone=selectZone; window.equipment=equipment; window.flyToEquipmentTour=flyToEquipmentTour; window.getRefinerySelection=()=>({zone:selectedZone,group:selectedGroup});window.refineryBridge={THREE,scene,camera,controls,renderer,get root(){return root},get meshes(){return meshes},resetCamera,smoothCameraTo,selectZone};
+window.selectZone=selectZone; window.equipment=equipment; window.flyToEquipmentTour=flyToEquipmentTour; window.getRefinerySelection=()=>({zone:selectedZone,group:selectedGroup});window.refineryBridge={THREE,scene,camera,controls,renderer,get root(){return root},get meshes(){return meshes},resetCamera,smoothCameraTo,cancelCameraTween(){cameraTween=null;},selectZone};
 </script><script>(()=>{'use strict';
 const css=`#engx{position:fixed;inset:0;z-index:99999;background:#07111c;color:#e8f2fb;font:14px/1.4 Arial,sans-serif;display:none}#engx *{box-sizing:border-box}#engx .ex-shell{height:100%;display:flex;flex-direction:column;background:#091522}#engx .ex-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#102235;border-bottom:1px solid #29435b}#engx .ex-head strong{font-size:16px;margin-right:auto}#engx button,#engx select{background:#18344b;color:#eaf5ff;border:1px solid #3c607c;border-radius:6px;padding:8px 11px;cursor:pointer}#engx button:hover{background:#24506e}#engx .ex-body{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:0;flex:1}#engx .ex-side{overflow:auto;padding:10px;background:#0d1b29;border-right:1px solid #29435b}#engx .ex-side button{display:block;width:100%;text-align:left;margin:0 0 6px;white-space:normal}#engx .ex-side button.active{background:#17617a;border-color:#65c8dc}#engx .ex-main{display:flex;flex-direction:column;min-width:0;min-height:0}#engx .ex-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:8px;background:#0d1b29;border-bottom:1px solid #29435b}#engx .ex-canvas{position:relative;flex:1;min-height:220px;overflow:hidden;background:#f7f9fb;touch-action:none}#engx svg{width:100%;height:100%;display:block;user-select:none}#engx .ex-status{padding:7px 12px;background:#102235;color:#b8c9d8;font-size:12px}#engx .ex-note{padding:8px 12px;color:#ffd79a;background:#342718;font-size:12px}#engx .pid-eq{cursor:pointer}#engx .pid-eq:hover .eq-shape{stroke:#e58b22;stroke-width:4}#engx .pid-eq.selected .eq-shape{stroke:#0085bd;stroke-width:4}#engx .pid-label{font: bold 16px Arial;fill:#172b3a}#engx .pid-sub{font:13px Arial;fill:#334c60}#engx .pipe{fill:none;stroke:#273e4f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}#engx .pipe.utility{stroke:#1b84a6}#engx .pipe.gas{stroke:#b06c22}#engx .pipe.water{stroke:#2385c2}#engx .pipe.steam{stroke:#7b58a6}#engx .pipe-tag{font:12px Arial;fill:#243b4c;paint-order:stroke;stroke:#f7f9fb;stroke-width:5px;stroke-linejoin:round}#engx .instr{fill:#fff;stroke:#243b4c;stroke-width:2}#engx .instr-t{font:bold 11px Arial;fill:#182c3c;text-anchor:middle}#engx .valve{fill:#fff;stroke:#263d4f;stroke-width:2.5}#engx .legend{font:12px Arial;fill:#20384a}@media(max-width:700px){#engx .ex-body{grid-template-columns:135px minmax(0,1fr)}#engx .ex-side{padding:6px}#engx .ex-side button{font-size:11px;padding:7px 5px}#engx .ex-head strong{font-size:13px}#engx .ex-head button{padding:7px;font-size:11px}#engx .ex-toolbar button{padding:6px 8px;font-size:11px}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -270,7 +308,29 @@ function setWalkSpeed(v){walkSpeed=Math.max(.5,Math.min(6,Math.round(v*2)/2));co
 $('#v8-speed-down').onclick=()=>setWalkSpeed(walkSpeed-.5);$('#v8-speed-up').onclick=()=>setWalkSpeed(walkSpeed+.5);$('#v8-speed-range').addEventListener('input',e=>setWalkSpeed(parseFloat(e.target.value)));setWalkSpeed(walkSpeed);
 function setButtons(){modeButtons.forEach((b,i)=>b.classList.toggle('active',['normal','drone','walk'][i]===mode));}
 function stopDrone(){if(mode==='drone')cancelAnimationFrame(walkRAF);const r=$('#vrt');if(r){const p=$('#vt-pause');p?.click();r.style.display='none';}if(drone&&bridge?.scene){bridge.scene.remove(drone);drone.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose();});drone=null;droneRotors=[];}droneHUD.style.display='none';}
-function leaveWalk(restore=true){if(mode!=='walk')return;cancelAnimationFrame(walkRAF);walkRAF=0;held.clear();window.refineryWalkActive=false;if(document.pointerLockElement)document.exitPointerLock();walkUI.classList.remove('active');walkUI.setAttribute('aria-hidden','true');if(bridge?.controls)bridge.controls.enabled=true;walkVelY=0;if(restore&&walkStart&&bridge){bridge.smoothCameraTo(walkStart.pos,walkStart.target,800);}mode='normal';setButtons();}
+function leaveWalk(restore=true){
+ if(mode!=='walk')return;
+ // Stop only first-person movement; keep the refinery's main render loop alive.
+ cancelAnimationFrame(walkRAF);walkRAF=0;held.clear();walkVelY=0;
+ window.refineryWalkActive=false;
+ if(document.pointerLockElement)document.exitPointerLock();
+ walkUI.classList.remove('active');walkUI.setAttribute('aria-hidden','true');
+ // Cancel any previous camera tween and synchronize the saved view before
+ // handing control back to OrbitControls. This avoids competing camera updates.
+ if(bridge?.camera&&bridge?.controls){
+  bridge.cancelCameraTween?.();
+  bridge.controls.enabled=false;
+  if(restore&&walkStart?.pos&&walkStart?.target){
+   bridge.camera.position.copy(walkStart.pos);
+   bridge.controls.target.copy(walkStart.target);
+  }
+  bridge.camera.rotation.order='XYZ';
+  bridge.camera.lookAt(bridge.controls.target);
+  bridge.controls.enabled=true;
+  bridge.controls.update();
+ }
+ mode='normal';setButtons();
+}
 function setNormal(){stopDrone();if(mode==='walk')leaveWalk(true);mode='normal';walkUI.classList.remove('active');setButtons();}
 function makeDrone(){if(!bridge?.scene)return;const T=bridge.THREE;drone=new T.Group();const body=new T.Mesh(new T.BoxGeometry(1.8,.38,1.15),new T.MeshStandardMaterial({color:0x263f52,metalness:.65,roughness:.3}));drone.add(body);const light=new T.Mesh(new T.SphereGeometry(.2,12,8),new T.MeshBasicMaterial({color:0x57e9f2}));light.position.set(0,.28,-.48);drone.add(light);for(const x of [-1,1])for(const z of [-1,1]){const arm=new T.Mesh(new T.BoxGeometry(1.65,.12,.12),new T.MeshStandardMaterial({color:0x91adbd,metalness:.5,roughness:.4}));arm.position.set(x*.85,0,z*.72);arm.rotation.y=x*z*.55;drone.add(arm);const rotor=new T.Group();rotor.position.set(x*1.35,.12,z*1.13);const disk=new T.Mesh(new T.CylinderGeometry(.58,.58,.035,20),new T.MeshBasicMaterial({color:0x56d9e4,transparent:true,opacity:.7}));rotor.add(disk);drone.add(rotor);droneRotors.push(rotor);}bridge.scene.add(drone);}
 function moveDrone(){if(!drone||!bridge)return;const T=bridge.THREE,c=bridge.camera,target=bridge.controls.target;const forward=target.clone().sub(c.position).normalize(),right=new T.Vector3().crossVectors(forward,c.up).normalize();drone.position.copy(c.position).addScaledVector(forward,8).addScaledVector(right,3.4);drone.position.y+=.45;drone.lookAt(drone.position.clone().add(forward));droneRotors.forEach((r,i)=>r.rotation.y+=.5+(i%2)*.08);}
@@ -316,7 +376,29 @@ function exitTour(){if(!active){if(typeof legacyNormal==='function')legacyNormal
 btnTour.onclick=startTour;btnNormal.onclick=exitTour;btnWalk.onclick=()=>{if(active)exitTour();if($('#v8-walk').classList.contains('active')){legacyWalk?.call(btnWalk);return;}if(typeof legacyNormal==='function')legacyNormal.call(btnNormal);legacyWalk?.call(btnWalk);};
 window.addEventListener('keydown',e=>{if(active&&e.key==='Escape'){e.preventDefault();exitTour();}});
 })();
-</script><div id="pidModal" aria-hidden="true"><div id="pidDialog" role="dialog" aria-modal="true" aria-label="Piping and Instrumentation Diagram"><div class="pid-head"><div><div class="pid-title">P&ID · CONCEPTUAL REFINERY FLOWSHEETS</div><div class="pid-sub">Inferred process, utility, relief and product connections · all model groups included in the register</div></div><div class="spacer"></div><button id="pidClose" aria-label="Close P&ID">Close ×</button></div><div class="pid-toolbar"><select id="pidSheet" aria-label="P&amp;ID sheet"></select><input id="pidSearch" type="search" placeholder="Search equipment, tag or model ID"><select id="pidZone"><option value="all">All areas · 39 zones</option></select><button id="pidZoomOut" title="Zoom out">−</button><button id="pidZoomIn" title="Zoom in">＋</button><button id="pidFit">Fit</button></div><div class="pid-warning">SOURCE LIMITATION · CONCEPTUAL P&amp;ID · Process routes, instrument loops and line tags in the flow sheets are inferred from typical refinery practice and the model area names. INF identifiers are synthetic. This is not an as-built, construction or safety-approved drawing.</div><div class="pid-legend"><span><i class="pid-swatch"></i> Equipment symbol</span><span>Equipment / ISA-style instrument symbols</span><span>INF tags and line IDs are conceptual</span></div><div class="pid-viewport" id="pidViewport"><svg id="pidSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equipment symbols by plant area"></svg></div><div class="pid-foot"><span id="pidCount">Loading model groups…</span><span>DEVELOPED BY ENG ALAA MOHAMMED</span></div></div></div>
+</script><div id="pidModal" aria-hidden="true"><div id="pidDialog" role="dialog" aria-modal="true" aria-label="Piping and Instrumentation Diagram"><div class="pid-head"><div><div class="pid-title">P&ID · CONCEPTUAL REFINERY FLOWSHEETS</div><div class="pid-sub">Inferred process, utility, relief and product connections · all model groups included in the register</div></div><div class="spacer"></div><button id="pidClose" aria-label="Close P&ID">Close ×</button></div><div class="pid-toolbar"><select id="pidSheet" aria-label="P&amp;ID sheet"></select><input id="pidSearch" type="search" placeholder="Search equipment, tag or model ID"><select id="pidZone"><option value="all">All areas · 39 zones</option></select><button id="pidZoomOut" title="Zoom out">−</button><button id="pidZoomIn" title="Zoom in">＋</button><button id="pidFit">Fit</button></div><div id="hysysRibbon" aria-label="Process simulation workbench"><span class="ribbon-brand">VARNHOLT PROCESS SIMULATOR</span><span class="ribbon-sep"></span><span>FLOWSHEET</span><span>UNIT OPERATIONS</span><span>STREAMS</span><span>CONTROLLERS</span><span>THERMODYNAMICS</span><span class="ribbon-state">CASE: CONCEPTUAL · NOT LIVE</span></div><div class="pid-warning">SOURCE LIMITATION · CONCEPTUAL P&amp;ID · Process routes, instrument loops and line tags in the flow sheets are inferred from typical refinery practice and the model area names. INF identifiers are synthetic. This is not an as-built, construction or safety-approved drawing.</div>
+<div id="pidSimNav" aria-label="Process simulation views">
+ <button type="button" data-psim-view="drawing" class="active">P&amp;ID / Flowsheet</button>
+ <button type="button" data-psim-view="simulation">Process simulation</button>
+ <button type="button" data-psim-view="equipment">All station equipment</button>
+</div>
+<div id="pidSimWorkspace">
+ <aside id="pidSimList"><h3>PLANT EQUIPMENT REGISTER</h3><div id="pidSimEquipmentList"></div></aside>
+ <section id="pidSimCenter">
+  <h3 id="psimUnitTitle">PROCESS UNIT OVERVIEW</h3>
+  <div class="psim-note">TRAINING SIMULATION — all values are illustrative, generated from simplified assumptions, and are not live plant measurements or approved operating limits.</div>
+  <div id="psimUnitOverview"></div>
+  <div class="psim-section">PROCESS FLOW / CONCEPTUAL CONNECTIONS</div>
+  <div id="psimFlow" class="psim-flow"></div>
+  <div class="psim-section">MATERIAL &amp; ENERGY BALANCE (SIMPLIFIED)</div>
+  <div id="psimBalance"></div>
+ </section>
+ <aside id="pidSimDetail">
+  <h3>SELECTED EQUIPMENT · OPERATING CASE</h3>
+  <div id="psimEquipmentDetail"></div>
+ </aside>
+</div>
+<div class="pid-legend"><span><i class="pid-swatch"></i> Equipment symbol</span><span>Equipment / ISA-style instrument symbols</span><span>INF tags and line IDs are conceptual</span></div><div class="pid-viewport" id="pidViewport"><svg id="pidSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equipment symbols by plant area"></svg></div><div class="pid-foot"><span id="pidCount">Loading model groups…</span><span>DEVELOPED BY ENG ALAA MOHAMMED</span></div></div></div>
 <script id="pid-viewer">
 (()=>{'use strict';
 const $=s=>document.querySelector(s),modal=$('#pidModal'),svg=$('#pidSvg'),viewport=$('#pidViewport'),zoneSel=$('#pidZone'),sheetSel=$('#pidSheet'),search=$('#pidSearch');
@@ -387,7 +469,23 @@ const sheets=[
 {id:'inventory',title:'10 · Complete GLB model group register',inventory:true}
 ];
 function kind(a){const n=(a.name+' '+a.type).toLowerCase();if(/sphere/.test(n))return'sphere';if(/tank|storage|bullet|lpg/.test(n))return'tank';if(/column|tower|stack/.test(n))return'column';if(/pump/.test(n))return'pump';if(/compressor/.test(n))return'compressor';if(/exchanger|cooler|condenser|heater|furnace|boiler/.test(n))return'heater';if(/valve/.test(n))return'valve';if(/flare/.test(n))return'flare';if(/pipe|pipetrack|piping|rack/.test(n))return'pipe';if(/vessel|drum|separator|reactor/.test(n))return'vessel';if(/road|rail|bund|building|admin|control|warehouse|canteen|gatehouse|substation|workshop|laboratory/.test(n))return'structure';return'unit';}
-function symbol(t,x,y){const path=d=>`<path class="pid-symbol" d="${d}"/>`,rect=(a,b,w,h,rx=0)=>`<rect class="pid-symbol" x="${a}" y="${b}" width="${w}" height="${h}" rx="${rx}"/>`,circle=(a,b,r)=>`<circle class="pid-symbol" cx="${a}" cy="${b}" r="${r}"/>`,text=(a,b,v)=>`<text class="pid-symbol-text" x="${a}" y="${b}">${v}</text>`;let g='';switch(t){case'tank':g=rect(x+7,y+9,26,25,3)+path(`M${x+7} ${y+9} Q${x+20} ${y-1} ${x+33} ${y+9} M${x+14} ${y+3}V${y-1} M${x+26} ${y+3}V${y-1}`);break;case'sphere':g=circle(x+20,y+18,15)+path(`M${x+20} ${y+3}V${y-1} M${x+20} ${y+33}V${y+38}`);break;case'column':g=rect(x+12,y+1,16,34,6)+path(`M${x+12} ${y+9}H${x+28} M${x+12} ${y+17}H${x+28} M${x+12} ${y+25}H${x+28} M${x+20} ${y+35}V${y+39}`);break;case'pump':g=circle(x+20,y+18,14)+path(`M${x+16} ${y+11}L${x+25} ${y+18}L${x+16} ${y+25}Z M${x+1} ${y+18}H${x+6} M${x+34} ${y+18}H${x+39}`)+text(x+20,y+19,'P');break;case'compressor':g=circle(x+20,y+18,14)+path(`M${x+14} ${y+23}L${x+26} ${y+18}L${x+14} ${y+12}Z M${x+1} ${y+18}H${x+6} M${x+34} ${y+18}H${x+39}`)+text(x+20,y+19,'C');break;case'exchanger':g=circle(x+20,y+18,13)+path(`M${x+9} ${y+18}H${x+31} M${x+14} ${y+10}L${x+26} ${y+26} M${x+26} ${y+10}L${x+14} ${y+26} M${x+1} ${y+18}H${x+7} M${x+33} ${y+18}H${x+39}`);break;case'heater':g=rect(x+4,y+5,32,28,1)+path(`M${x+9} ${y+26}L${x+15} ${y+13}L${x+21} ${y+26}L${x+27} ${y+13}L${x+32} ${y+26} M${x+20} ${y+5}V${y+1}`);break;case'valve':g=path(`M${x+2} ${y+8}L${x+19} ${y+18}L${x+2} ${y+28}Z M${x+38} ${y+8}L${x+21} ${y+18}L${x+38} ${y+28}Z M${x+20} ${y+8}V${y+2} M${x+13} ${y+2}H${x+27}`);break;case'flare':g=path(`M${x+20} ${y+35}V${y+8} M${x+11} ${y+35}H${x+29} M${x+15} ${y+8}H${x+25} M${x+20} ${y+8}C${x+9} ${y+4} ${x+22} ${y+1} ${x+18} ${y-3}C${x+31} ${y+2} ${x+26} ${y+8} ${x+20} ${y+8}`);break;case'pipe':g=path(`M${x+1} ${y+13}H${x+39} M${x+1} ${y+22}H${x+39} M${x+8} ${y+10}V${y+25} M${x+32} ${y+10}V${y+25}`);break;case'vessel':case'reactor':g=rect(x+5,y+10,30,18,9)+path(`M${x+5} ${y+19}H${x+1} M${x+35} ${y+19}H${x+39} M${x+13} ${y+28}V${y+34} M${x+27} ${y+28}V${y+34}`);break;case'structure':g=rect(x+6,y+7,28,25,1)+path(`M${x+6} ${y+15}H${x+34} M${x+14} ${y+7}V${y+32} M${x+26} ${y+7}V${y+32}`);break;default:g=rect(x+4,y+7,32,23,2)+text(x+20,y+19,'PU');}return `<g>${g}</g>`;}
+function symbol(t,x,y){
+ const p=d=>`<path class="pid-symbol" d="${d}"/>`,r=(a,b,w,h,rx=0)=>`<rect class="pid-symbol" x="${a}" y="${b}" width="${w}" height="${h}" rx="${rx}"/>`,c=(a,b,rad)=>`<circle class="pid-symbol" cx="${a}" cy="${b}" r="${rad}"/>`,tx=(a,b,v)=>`<text class="pid-symbol-text" x="${a}" y="${b}">${v}</text>`;let g='';
+ switch(t){
+ case'tank':g=r(x+7,y+10,26,24,0)+p(`M${x+7} ${y+10}Q${x+20} ${y-1} ${x+33} ${y+10}M${x+20} ${y+2}V${y-3}M${x+7} ${y+34}H${x+33}`);break;
+ case'sphere':g=c(x+20,y+18,14)+p(`M${x+20} ${y+4}V${y-2}M${x+20} ${y+32}V${y+39}M${x+8} ${y+18}H${x+32}`);break;
+ case'column':g=r(x+12,y+1,16,37,7)+p(`M${x+12} ${y+10}H${x+28}M${x+12} ${y+18}H${x+28}M${x+12} ${y+26}H${x+28}M${x+20} ${y+38}V${y+43}M${x+20} ${y+1}V${y-4}`);break;
+ case'pump':g=c(x+20,y+18,13)+p(`M${x+15} ${y+11}L${x+26} ${y+18}L${x+15} ${y+25}Z M${x+1} ${y+18}H${x+7}M${x+33} ${y+18}H${x+40}M${x+20} ${y+31}V${y+36}`);break;
+ case'compressor':g=c(x+20,y+18,13)+p(`M${x+14} ${y+24}L${x+27} ${y+18}L${x+14} ${y+12}Z M${x+1} ${y+18}H${x+7}M${x+33} ${y+18}H${x+40}`);break;
+ case'exchanger':case'heater':g=r(x+3,y+7,34,24,1)+p(`M${x+7} ${y+19}H${x+33}M${x+10} ${y+12}L${x+17} ${y+26}L${x+24} ${y+12}L${x+31} ${y+26}M${x+20} ${y+7}V${y+2}`);break;
+ case'valve':g=p(`M${x+1} ${y+8}L${x+19} ${y+18}L${x+1} ${y+28}Z M${x+39} ${y+8}L${x+21} ${y+18}L${x+39} ${y+28}Z M${x+20} ${y+8}V${y+2}M${x+12} ${y+2}H${x+28}`);break;
+ case'flare':g=p(`M${x+20} ${y+37}V${y+8}M${x+10} ${y+37}H${x+30}M${x+15} ${y+8}H${x+25}M${x+20} ${y+8}C${x+8} ${y+3} ${x+23} ${y+1} ${x+18} ${y-4}C${x+31} ${y+1} ${x+27} ${y+8} ${x+20} ${y+8}`);break;
+ case'pipe':g=p(`M${x+1} ${y+18}H${x+39}M${x+30} ${y+12}L${x+39} ${y+18}L${x+30} ${y+24}`);break;
+ case'vessel':case'reactor':g=r(x+5,y+9,30,20,9)+p(`M${x+5} ${y+19}H${x+1}M${x+35} ${y+19}H${x+39}M${x+13} ${y+29}V${y+35}M${x+27} ${y+29}V${y+35}M${x+20} ${y+9}V${y+3}`);break;
+ case'structure':g=r(x+6,y+7,28,25,0)+p(`M${x+6} ${y+15}H${x+34}M${x+14} ${y+7}V${y+32}M${x+26} ${y+7}V${y+32}`);break;
+ default:g=r(x+4,y+7,32,23,1)+tx(x+20,y+20,'EQ');
+ }return `<g>${g}</g>`;
+}
 function flowLine(x1,y1,x2,y2,service,lineNo){const color=service==='crude'?'#e9ae60':service==='hot'?'#f17b58':service==='gas'?'#5fc1e0':service==='sour'?'#c18de2':service==='steam'?'#f1a2a2':service==='water'?'#67a9ff':'#78dca4',mid=(x1+x2)/2;return `<g class="pid-flow ${service}"><path d="M${x1} ${y1}H${x2}" stroke="${color}" marker-end="url(#pidArrow)"/><path d="M${mid-6} ${y1-7}L${mid} ${y1}L${mid-6} ${y1+7} M${mid+6} ${y1-7}L${mid} ${y1}L${mid+6} ${y1+7}" stroke="${color}"/><text x="${mid}" y="${y1-11}" text-anchor="middle" fill="${color}" class="pid-line-tag">INF-L-${lineNo}</text></g>`;}
 function buildFlow(sh){const rowH=188,cardW=220,step=270,margin=34,maxNodes=Math.max(...sh.rows.map(r=>r.nodes.length));baseW=margin*2+maxNodes*step-step+cardW;baseH=margin*2+sh.rows.length*rowH+36;svg.setAttribute('viewBox',`0 0 ${baseW} ${baseH}`);svg.setAttribute('width',baseW);svg.setAttribute('height',baseH);const out=['<defs><marker id="pidArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9ec5d5"/></marker></defs>'];let lineNo=1,nodeByKey={};sh.rows.forEach((r,ri)=>{const y=margin+ri*rowH;out.push(`<text class="pid-row-title" x="${margin}" y="${y+10}">${esc(r.title)}</text>`);const xs=[];r.nodes.forEach((n,ci)=>{const x=margin+ci*step;xs.push({x,y:y+24});nodeByKey[n.key]={x,y:y+24,node:n};});for(let ci=0;ci<r.nodes.length-1;ci++){const x1=xs[ci].x+cardW,y1=xs[ci].y+58,x2=xs[ci+1].x,y2=xs[ci+1].y+58;out.push(flowLine(x1,y1,x2,y2,r.service,`${String(sh.id).toUpperCase()}-${String(lineNo++).padStart(3,'0')}`));}});
  sh.rows.forEach((r,ri)=>r.nodes.forEach((n,ci)=>{const x=margin+ci*step,y=margin+ri*rowH+24,model=n.models?.map(a=>a.id).join(', ')||'NOT MAPPED TO GLB · CONCEPTUAL';const badge=n.inferred?'INFERRED':'GLB GROUP';const ins=n.inst?`<circle class="pid-inst" cx="${x+194}" cy="${y+14}" r="15"/><text class="pid-inst-code" x="${x+194}" y="${y+12}">${esc(n.inst.split('-')[0])}</text><text class="pid-inst-num" x="${x+194}" y="${y+22}">${esc(n.inst.split('-').slice(1).join('-'))}</text><path class="pid-signal" d="M${x+194} ${y+29}V${y+40}"/>`:'';out.push(`<g class="pid-equipment" data-search="${esc((n.label+' '+n.tag+' '+model).toLowerCase())}" data-zone="${esc(n.zoneId||'')}" data-model="${n.models?.length?'yes':'no'}"><rect class="pid-card" x="${x}" y="${y}" width="220" height="118" rx="7"/>${symbol(n.kind,x+7,y+43)}<text class="pid-equip-tag" x="${x+57}" y="${y+23}">${esc(n.tag)}</text><text class="pid-equip-name" x="${x+57}" y="${y+48}">${esc(n.label.length>26?n.label.slice(0,25)+'…':n.label)}</text><text class="pid-equip-src" x="${x+57}" y="${y+67}">${badge} · ${n.models?.length||0} mapped</text><text class="pid-model-id" x="${x+57}" y="${y+84}">${esc(model.length>27?model.slice(0,26)+'…':model)}</text>${ins}</g>`);}));svg.innerHTML=out.join('');}
@@ -487,5 +585,628 @@ document.addEventListener('keydown',e=>{const ex=$('#engx');if(e.key==='Escape'&
 })();
 </script>
 <!-- ===== END UI CLEANUP PATCH ===== -->
+
+
+<style id="aspen-process-sim-style">
+#pidSimNav{display:flex;gap:6px;padding:8px 12px;background:#091827;border-bottom:1px solid #25445c;flex-wrap:wrap}
+#pidSimNav button{border:1px solid #36566e;background:#10283b;color:#cfe5f1;border-radius:7px;padding:7px 12px;font-size:10px;font-weight:700;cursor:pointer}
+#pidSimNav button.active{background:#14516a;border-color:#55c9d8;color:#fff}
+#pidSimWorkspace{display:none;flex:1;min-height:0;background:#06111c;overflow:hidden}
+#pidSimWorkspace.active{display:grid;grid-template-columns:minmax(190px,23%) minmax(260px,1fr) minmax(290px,32%);gap:0}
+#pidModal.sim-mode .pid-viewport,#pidModal.sim-mode .pid-legend{display:none}
+#pidModal.sim-mode #pidSimWorkspace{display:grid}
+#pidSimList{overflow:auto;border-right:1px solid #25445c;padding:10px}
+#pidSimList h3,#pidSimCenter h3,#pidSimDetail h3{font-size:11px;color:#8de5ee;margin:3px 0 9px;letter-spacing:.5px}
+#pidSimList button{display:block;width:100%;text-align:left;padding:8px;margin:3px 0;border:1px solid #203d52;border-radius:6px;background:#0b1e2d;color:#d9eaf3;cursor:pointer;font-size:10px}
+#pidSimList button.active{border-color:#50cbd8;background:#12374a}
+#pidSimList small{display:block;color:#82a5b9;font-size:8px;margin-top:3px}
+#pidSimCenter{overflow:auto;padding:12px;border-right:1px solid #25445c}
+#pidSimDetail{overflow:auto;padding:12px}
+.psim-note{padding:8px 10px;border:1px solid #80633b;background:#2b251b;color:#ffd89e;border-radius:7px;font-size:9px;margin-bottom:10px}
+.psim-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.psim-kpi{padding:9px;border:1px solid #24445b;background:#0b2030;border-radius:7px}
+.psim-kpi small{display:block;color:#8eacbd;font-size:8px}.psim-kpi b{display:block;color:#e8f7ff;font-size:15px;margin-top:4px;font-variant-numeric:tabular-nums}
+.psim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.psim-field{display:flex;flex-direction:column;gap:4px;padding:7px;border:1px solid #203d52;border-radius:7px;background:#0a1b29}
+.psim-field label{font-size:9px;color:#9db8c8}.psim-field input,.psim-field select{width:100%;min-width:0;background:#061320;color:#f1f8fc;border:1px solid #36566e;border-radius:5px;padding:7px;font-size:11px}
+.psim-section{font-size:9px;color:#73dce5;font-weight:800;letter-spacing:.7px;margin:14px 0 7px}
+.psim-table{width:100%;border-collapse:collapse;font-size:9px}.psim-table td,.psim-table th{padding:6px 5px;border-bottom:1px solid #1c3548;text-align:left}.psim-table th{color:#8baabd}.psim-table td{color:#e1edf4}
+.psim-status{display:inline-block;padding:3px 6px;border-radius:4px;background:#123e34;color:#8ff0c8;font-size:8px;font-weight:800}
+.psim-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.psim-actions button{border:1px solid #3b647b;background:#12334a;color:#e5f7ff;border-radius:6px;padding:7px 9px;font-size:9px;cursor:pointer}
+.psim-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.psim-flow span{padding:7px 8px;border:1px solid #316076;background:#0b2a3a;border-radius:5px;font-size:9px;color:#d9f5fa}
+.psim-flow i{color:#58d5df;font-style:normal}
+@media(max-width:850px){#pidSimWorkspace.active{grid-template-columns: minmax(135px,32%) minmax(0,1fr)}#pidSimDetail{grid-column:1/-1;border-top:1px solid #25445c;max-height:42vh}#pidSimCenter{border-right:0}}
+@media(max-width:550px){#pidSimWorkspace.active{grid-template-columns:115px minmax(0,1fr)}#pidSimList{padding:6px}#pidSimCenter,#pidSimDetail{padding:8px}.psim-grid{grid-template-columns:1fr}.psim-kpis{grid-template-columns:1fr 1fr}}
+</style>
+<script id="aspen-process-simulation">
+(()=>{'use strict';
+const $=s=>document.querySelector(s), modal=$('#pidModal'), nav=$('#pidSimNav'), workspace=$('#pidSimWorkspace');
+if(!modal||!nav||!workspace||window.__processSimLoaded)return;window.__processSimLoaded=true;
+const zones=JSON.parse($('#zones-data').textContent), equipment=JSON.parse($('#equipment-data').textContent);
+const byZone=new Map(zones.map(z=>[z.id,z]));
+const state={view:'drawing',selected:null,values:{},filter:''};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const zoneName=id=>byZone.get(id)?.nameEn||id||'Unassigned area';
+const classify=a=>{const t=(a.type+' '+a.name).toLowerCase();if(/pump|compressor|blower/.test(t))return 'Rotating equipment';if(/column|tower|distill/.test(t))return 'Separation';if(/reactor|furnace|heater|boiler/.test(t))return 'Reaction / heating';if(/exchanger|cooler|condenser/.test(t))return 'Heat transfer';if(/tank|vessel|drum|separator/.test(t))return 'Storage / separation';if(/valve|filter|strainer/.test(t))return 'Flow control';if(/flare|stack|scrubber|amine|sulfur/.test(t))return 'Gas / environmental';if(/electrical|substation|transformer|generator/.test(t))return 'Electrical';if(/building|office|admin|canteen|gate|road|warehouse/.test(t))return 'Buildings / infrastructure';return 'Plant component';};
+const seed=(a)=>{let h=0;for(const c of a.id)h=(h*31+c.charCodeAt(0))>>>0;const r=n=>((h=(h*1664525+1013904223)>>>0)%n);const c=classify(a);return {p:+(c==='Rotating equipment'?5+r(20):c==='Separation'?1.2+r(7):c==='Reaction / heating'?8+r(30):2+r(8)).toFixed(1),t:+(c==='Reaction / heating'?220+r(280):c==='Separation'?70+r(130):35+r(75)).toFixed(1),f:+(10+r(990)).toFixed(1),eff:+(65+r(31)).toFixed(1),x:+(5+r(70)).toFixed(1),mw:+(18+r(100)).toFixed(1),cp:+(1.5+r(2)*.1).toFixed(2)}};
+const vals=a=>state.values[a.id]||(state.values[a.id]=seed(a));
+const fmt=(v,d=1)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const tag=a=>(a.tagNumber||('SIM-'+a.zoneNumber+'-'+String(a.nodeIndex).padStart(4,'0')));
+function renderList(){
+ const q=state.filter.toLowerCase(),arr=equipment.filter(a=>(a.name+' '+a.id+' '+a.type+' '+zoneName(a.zoneId)).toLowerCase().includes(q));
+ $('#pidSimEquipmentList').innerHTML=`<input id="psimFilter" placeholder="Search equipment / zone" value="${esc(state.filter)}" style="width:100%;padding:7px;background:#061320;color:#fff;border:1px solid #36566e;border-radius:6px;margin:5px 0 8px;font-size:10px"><div style="font-size:8px;color:#87a9bb;margin:0 0 6px">${arr.length} / ${equipment.length} model components</div>`+arr.map(a=>`<button type="button" data-psim-id="${esc(a.id)}" class="${state.selected?.id===a.id?'active':''}">${esc(a.name)}<small>${esc(tag(a))} · ${esc(zoneName(a.zoneId))}</small></button>`).join('');
+ $('#psimFilter').addEventListener('input',e=>{state.filter=e.target.value;const pos=e.target.selectionStart;renderList();const f=$('#psimFilter');f.focus();f.setSelectionRange(pos,pos)});
+ $('#pidSimEquipmentList').querySelectorAll('[data-psim-id]').forEach(b=>b.addEventListener('click',()=>selectEquipment(b.dataset.psimId)));
+}
+function unitLinks(a){
+ const same=equipment.filter(x=>x.zoneId===a.zoneId&&x.id!==a.id);
+ const idx=same.findIndex(x=>x.nodeIndex>a.nodeIndex);
+ const prev=same.filter(x=>x.nodeIndex<a.nodeIndex).slice(-1)[0],next=idx>=0?same[idx]:same[0];
+ return {prev,next};
+}
+function selectEquipment(id){state.selected=equipment.find(a=>a.id===id)||equipment[0];renderList();renderDetail();}
+function renderDetail(){
+ const a=state.selected;if(!a)return;const cat=classify(a);
+ if(cat==='Buildings / infrastructure'||cat==='Electrical'){
+  const assetSeed=seed(a),availability=+(92+(assetSeed.eff%7)).toFixed(1);
+  $('#psimUnitTitle').textContent=zoneName(a.zoneId).toUpperCase()+' · ASSET OVERVIEW';
+  $('#psimUnitOverview').innerHTML=`<div class="psim-kpis"><div class="psim-kpi"><small>ASSET CLASS</small><b style="font-size:12px">${esc(cat)}</b></div><div class="psim-kpi"><small>ILLUSTRATIVE AVAILABILITY</small><b>${fmt(availability)}%</b></div><div class="psim-kpi"><small>MODEL COMPONENTS</small><b>${a.meshCount}</b></div><div class="psim-kpi"><small>IDENTIFICATION</small><b>GLB asset</b></div></div><table class="psim-table"><tr><th>Asset tag</th><td>${esc(tag(a))}</td></tr><tr><th>Asset name</th><td>${esc(a.name)}</td></tr><tr><th>Area</th><td>${esc(zoneName(a.zoneId))}</td></tr><tr><th>Engineering data</th><td>Not supplied by source model</td></tr></table>`;
+  $('#psimFlow').innerHTML=`<span>${esc(zoneName(a.zoneId))}</span><i>→</i><span>${esc(a.name)}</span><i>→</i><span>Asset register / maintenance system</span>`;
+  $('#psimBalance').innerHTML='<div class="psim-note">This is a non-process asset. Process pressure, temperature, molarity and enthalpy are not assigned to buildings or electrical infrastructure. Connect verified electrical load, equipment ratings and maintenance records to extend this asset view.</div>';
+  $('#psimEquipmentDetail').innerHTML=`<div class="psim-note">ASSET MODE · illustrative availability is a training placeholder, not a condition-monitoring measurement.</div><table class="psim-table"><tr><th>Asset tag</th><td>${esc(tag(a))}</td></tr><tr><th>Asset category</th><td>${esc(cat)}</td></tr><tr><th>Zone</th><td>${esc(zoneName(a.zoneId))}</td></tr><tr><th>GLB node index</th><td>${a.nodeIndex}</td></tr><tr><th>Mesh count</th><td>${a.meshCount}</td></tr><tr><th>Location center</th><td>${a.center.map(x=>fmt(x,2)).join(' / ')}</td></tr><tr><th>Source status</th><td>Geometry-derived; datasheet absent</td></tr></table>`;
+  return;
+ }
+ const v=vals(a),links=unitLinks(a);
+ $('#psimUnitTitle').textContent=zoneName(a.zoneId).toUpperCase()+' · PROCESS AREA';
+ $('#psimUnitOverview').innerHTML=`<div class="psim-kpis"><div class="psim-kpi"><small>PRESSURE · SIMULATED</small><b>${fmt(v.p)} barg</b></div><div class="psim-kpi"><small>TEMPERATURE · SIMULATED</small><b>${fmt(v.t)} °C</b></div><div class="psim-kpi"><small>FEED FLOW · SIMULATED</small><b>${fmt(v.f)} kg/h</b></div><div class="psim-kpi"><small>CONVERSION / DUTY FACTOR</small><b>${fmt(v.x)} %</b></div></div><div class="psim-section">COMPONENT IDENTIFICATION</div><table class="psim-table"><tr><th>Equipment tag</th><td>${esc(tag(a))}</td></tr><tr><th>Model component</th><td>${esc(a.name)}</td></tr><tr><th>Category</th><td>${esc(cat)}</td></tr><tr><th>Zone</th><td>${esc(zoneName(a.zoneId))}</td></tr><tr><th>GLB node / meshes</th><td>${a.nodeIndex} / ${a.meshCount}</td></tr><tr><th>Engineering source</th><td>Geometry/name only; no plant datasheet</td></tr></table>`;
+ const chain=[links.prev?.name||'Upstream feed / source (inferred)',a.name,links.next?.name||'Downstream product / destination (inferred)'];
+ $('#psimFlow').innerHTML=chain.map((x,i)=>`${i?'<i>→</i>':''}<span>${esc(x)}</span>`).join('');
+ const out=v.f*Math.max(.05,Math.min(.98,v.x/100)),loss=Math.max(0,v.f-out),hin=v.cp*v.t, hout=v.cp*(v.t+25),duty=v.f*v.cp*25/3600;
+ $('#psimBalance').innerHTML=`<table class="psim-table"><tr><th>Feed mass flow</th><td>${fmt(v.f)} kg/h</td></tr><tr><th>Illustrative useful product</th><td>${fmt(out)} kg/h</td></tr><tr><th>Other outlet / remainder</th><td>${fmt(loss)} kg/h</td></tr><tr><th>Mass balance closure</th><td>${fmt(out+loss-v.f,3)} kg/h</td></tr><tr><th>Specific inlet enthalpy estimate</th><td>${fmt(hin)} kJ/kg</td></tr><tr><th>Specific outlet enthalpy estimate</th><td>${fmt(hout)} kJ/kg</td></tr><tr><th>Estimated sensible heat duty</th><td>${fmt(duty)} kW</td></tr></table><div class="psim-note" style="margin-top:9px">Simplified teaching model: product split is represented by the adjustable factor; heat duty uses constant Cp and a 25 °C illustrative temperature rise. This is not rigorous thermodynamics or an Aspen property-package calculation.</div>`;
+ $('#psimEquipmentDetail').innerHTML=`<div class="psim-note">EDITABLE CASE · changing inputs recalculates the illustrative outputs immediately. Values are synthetic, not field data.</div><div class="psim-section">OPERATING INPUTS</div><div class="psim-grid">
+ ${field('Pressure','p',v.p,'barg',0.1,0,300)}${field('Temperature','t',v.t,'°C',1,-50,900)}
+ ${field('Feed mass flow','f',v.f,'kg/h',1,0,1000000)}${field('Conversion / split factor','x',v.x,'%',1,0,100)}
+ ${field('Molecular weight basis','mw',v.mw,'kg/kmol',0.1,1,500)}${field('Heat capacity Cp','cp',v.cp,'kJ/kg·K',0.01,0.1,10)}
+ </div><div class="psim-section">CALCULATED / DERIVED VARIABLES</div><table class="psim-table"><tr><th>Molar flow basis</th><td>${fmt(v.f/v.mw,3)} kmol/h</td></tr><tr><th>Concentration basis*</th><td>${fmt((v.f/v.mw)/Math.max(.001,v.f/1000),3)} mol/L</td></tr><tr><th>Enthalpy estimate</th><td>${fmt(v.cp*v.t)} kJ/kg</td></tr><tr><th>Volumetric flow (ρ=800 kg/m³ assumption)</th><td>${fmt(v.f/800,3)} m³/h</td></tr></table><div class="psim-note" style="margin-top:8px">*Molarity uses a notional 1,000 kg/m³ solution-density basis and the selected molecular weight. It is only a teaching estimate; real molarity requires actual composition, density and phase data.</div><div class="psim-actions"><button type="button" id="psimReset">Reset case</button><button type="button" id="psimExport">Export selected case CSV</button></div>`;
+ $('#psimEquipmentDetail').querySelectorAll('[data-psim-key]').forEach(inp=>inp.addEventListener('change',()=>{v[inp.dataset.psimKey]=Number(inp.value);renderDetail()}));
+ $('#psimReset').onclick=()=>{delete state.values[a.id];renderDetail()};
+ $('#psimExport').onclick=()=>{const rows=[['Variable','Value','Unit'],['Equipment',a.name,''],['Tag',tag(a),''],['Pressure',v.p,'barg'],['Temperature',v.t,'°C'],['Feed flow',v.f,'kg/h'],['Conversion factor',v.x,'%'],['Molecular weight',v.mw,'kg/kmol'],['Cp',v.cp,'kJ/kg.K'],['Molar flow',v.f/v.mw,'kmol/h'],['Enthalpy estimate',v.cp*v.t,'kJ/kg']];const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=tag(a)+'-simulation-case.csv';link.click();URL.revokeObjectURL(url)};
+}
+function field(label,key,value,unit,step,min,max){return `<div class="psim-field"><label>${label} · ${unit}</label><input type="number" data-psim-key="${key}" value="${value}" step="${step}" min="${min}" max="${max}"></div>`}
+function setView(v){
+ state.view=v;modal.classList.toggle('sim-mode',v!=='drawing');workspace.classList.toggle('active',v!=='drawing');
+ nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.psimView===v));
+ if(v==='drawing'){workspace.style.display='none';return}
+ workspace.style.display='grid';renderList();if(!state.selected&&equipment.length)state.selected=equipment[0];renderDetail();
+ if(v==='equipment'){$('#psimUnitTitle').textContent='COMPLETE STATION COMPONENT REGISTER';$('#psimUnitOverview').innerHTML=`<div class="psim-kpis"><div class="psim-kpi"><small>MODEL COMPONENTS</small><b>${equipment.length}</b></div><div class="psim-kpi"><small>MODEL ZONES</small><b>${zones.length}</b></div><div class="psim-kpi"><small>DATA BASIS</small><b>GLB inventory</b></div><div class="psim-kpi"><small>OPERATING DATA</small><b>Not supplied</b></div></div><p style="font-size:10px;color:#b4c9d5">Select any component from the register to open its illustrative operating case. Equipment categories include process units, rotating equipment, storage, utilities, electrical assets and station infrastructure.</p>`;$('#psimFlow').innerHTML='<span>All zones</span><i>→</i><span>All identified GLB components</span>';$('#psimBalance').innerHTML='<div class="psim-note">Non-process components remain in the asset register. Process calculations are illustrative and should only be applied where a process duty is meaningful.</div>'}
+}
+nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.psimView)));
+const oldOpen=$('#pidBtn');oldOpen?.addEventListener('click',()=>{setView('drawing')});
+document.addEventListener('click',e=>{const node=e.target.closest?.('.pid-equipment');if(node&&modal.classList.contains('open')){const sh=window.__pidCurrentSheet;const txt=node.dataset.search||'';const match=equipment.find(a=>txt.includes(a.id.toLowerCase())||txt.includes(a.name.toLowerCase()));if(match){selectEquipment(match.id);setView('simulation')}}});
+if(equipment.length){state.selected=equipment.find(a=>classify(a)!=='Buildings / infrastructure')||equipment[0]}
+})();
+</script>
+
+<style id="vh-workspace-style">
+*{box-sizing:border-box}
+body.vh-start-workbench>.app{visibility:hidden!important;pointer-events:none!important}
+#vh-workspace{position:fixed;inset:0;z-index:500000;display:none;grid-template-rows:42px 36px 35px minmax(0,1fr) 25px;background:#e7eaee;color:#202a33;font:12px "Segoe UI",Arial,sans-serif}
+#vh-workspace *{box-sizing:border-box}
+#vh-workspace button,#vh-workspace select,#vh-workspace input{font:inherit}
+#vh-top{display:flex;align-items:center;gap:15px;padding:0 12px;background:#25333e;color:#f4f7f9;border-bottom:1px solid #17232c}
+.vh-brand{display:flex;align-items:center;gap:9px;min-width:235px;font-weight:700;letter-spacing:.3px}
+.vh-mark{width:24px;height:24px;display:grid;place-items:center;border-radius:4px;background:#14829b;color:white;font-weight:900}
+.vh-brand small{display:block;color:#adc1cc;font-size:9px;font-weight:400;letter-spacing:.8px;margin-top:2px}
+.vh-casetitle{color:#dce5ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vh-top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+#vh-workspace button{border:1px solid #c4ccd2;border-radius:4px;background:#f7f8f9;color:#24333e;padding:5px 8px;cursor:pointer}
+#vh-workspace button:hover{border-color:#1684a0;background:#e9f5f8}
+#vh-top button{border-color:#536571;background:#33434f;color:#f5f8fa}
+#vh-top button:hover{background:#405766}
+#vh-ribbon{display:flex;align-items:stretch;gap:0;padding:0 10px;background:#f8f9fa;border-bottom:1px solid #c8ced3;overflow-x:auto;white-space:nowrap}
+#vh-ribbon button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:0 12px;color:#495660;font-size:11px}
+#vh-ribbon button.active{color:#126d82;border-bottom-color:#1686a0;font-weight:700}
+#vh-status{display:flex;align-items:center;gap:7px;padding:0 12px;background:#edf0f2;border-bottom:1px solid #ccd2d6;overflow:auto;white-space:nowrap;font-size:10px}
+.vh-chip{padding:4px 7px;border:1px solid #c8d0d5;border-radius:3px;background:#fff;color:#46545e}
+.vh-chip b{color:#25343d}
+.vh-chip.vh-warn{background:#fff8e8;border-color:#e3c27e;color:#74550e}
+#vh-body{display:grid;grid-template-columns:235px minmax(0,1fr) 292px;min-height:0}
+.vh-panel{min-width:0;min-height:0;background:#f8f9fa}
+#vh-explorer{overflow:auto;border-right:1px solid #c6cdd2;padding:9px 8px}
+.vh-panel-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;color:#44525c;font-size:10px;font-weight:800;letter-spacing:.7px}
+.vh-search{width:100%;padding:7px 8px;border:1px solid #c4ccd2;border-radius:3px;background:white;margin-bottom:8px}
+.vh-tree details{border-bottom:1px solid #e0e4e7}
+.vh-tree summary{cursor:pointer;list-style:none;padding:7px 5px;color:#33434e;font-weight:650}
+.vh-tree summary::-webkit-details-marker{display:none}
+.vh-tree summary:before{content:"▸";display:inline-block;width:15px;color:#73838d}
+.vh-tree details[open]>summary:before{content:"▾"}
+.vh-tree-row{display:block;width:100%;padding:5px 6px!important;border:0!important;border-radius:3px!important;background:transparent!important;text-align:left;color:#495862!important;font-size:10px!important}
+.vh-tree-row:hover,.vh-tree-row.active{background:#e2f1f4!important;color:#126f83!important}
+.vh-tree-row small{display:block;color:#84929a;font-size:9px;font-weight:400;margin:2px 0 0 15px}
+.vh-help{padding:8px;margin-top:10px;border:1px solid #d5dce0;border-radius:4px;background:#fff;color:#66747c;font-size:9px;line-height:1.55}
+#vh-center{display:flex;flex-direction:column;min-width:0;min-height:0;background:#e5e8eb}
+#vh-toolbar{display:flex;align-items:center;gap:5px;min-height:39px;padding:5px 7px;background:#f8f9fa;border-bottom:1px solid #c5cdd2}
+#vh-toolbar .vh-tool-sep{height:20px;border-left:1px solid #d0d6da;margin:0 3px}
+#vh-toolbar button{font-size:10px;padding:5px 8px}
+#vh-toolbar select{max-width:128px;padding:5px;border:1px solid #c4ccd2;border-radius:4px;background:white;color:#293943}
+#vh-sheet-tabs{display:flex;align-items:stretch;gap:2px;overflow:auto;min-height:31px;background:#d7dce0;border-bottom:1px solid #c1c8cd}
+#vh-sheet-tabs button{flex:0 0 auto;border:0;border-radius:0;background:transparent;padding:7px 11px;color:#53616a;font-size:10px}
+#vh-sheet-tabs button.active{background:#fff;color:#176f83;font-weight:700;border-top:2px solid #1686a0}
+#vh-canvas-wrap{position:relative;flex:1;min-height:145px;overflow:hidden;background-color:#fbfcfd;background-image:radial-gradient(#cbd2d7 0.7px,transparent 0.7px);background-size:18px 18px}
+#vh-svg{width:100%;height:100%;display:block;touch-action:none;user-select:none}
+#vh-canvas-wrap.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#vh-canvas-wrap.split #vh-svg{width:100%;height:100%;grid-column:1}
+#vh-split-pane{display:none;min-width:0;min-height:0;flex-direction:column;border-left:1px solid #c6cdd2;background:#fbfcfd}
+#vh-canvas-wrap.split #vh-split-pane{display:flex}
+.vh-split-title{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 7px;border-bottom:1px solid #d1d7db;background:#f5f7f8;color:#66747c;font-size:9px}
+.vh-split-title select{max-width:75%;padding:3px;border:1px solid #c4ccd2;border-radius:3px;background:#fff;color:#293943;font-size:9px}
+#vh-svg-split{display:block;width:100%;height:100%;flex:1;touch-action:none}
+.vh-edge{fill:none;stroke:#41859b;stroke-width:2.6;marker-end:url(#vh-arrow);cursor:pointer}
+.vh-edge.energy{stroke:#d09444;stroke-dasharray:8 5}
+.vh-edge.recycle{stroke:#9064ac;stroke-dasharray:9 4}
+.vh-edge.selected{stroke:#ec7c28;stroke-width:4}
+.vh-edge-label{font:9px "Segoe UI",Arial,sans-serif;fill:#435b68;paint-order:stroke;stroke:#fbfcfd;stroke-width:4px;stroke-linejoin:round}
+.vh-edge-sub{font:7.5px "Segoe UI",Arial,sans-serif;fill:#7b858b;paint-order:stroke;stroke:#fbfcfd;stroke-width:3px}
+.vh-node{cursor:grab}
+.vh-node:active{cursor:grabbing}
+.vh-node-box{fill:#fff;stroke:#627480;stroke-width:1.4;rx:4}
+.vh-node.selected .vh-node-box{stroke:#e57d24;stroke-width:2.6}
+.vh-node.boundary .vh-node-box{fill:#f1f7f8;stroke:#43808d;stroke-dasharray:4 3}
+.vh-node.support .vh-node-box{fill:#f4f5f6;stroke:#9da8ae;stroke-dasharray:4 3}
+.vh-node-title{font:600 10px "Segoe UI",Arial,sans-serif;fill:#283944;text-anchor:middle}
+.vh-node-tag{font:7px "Segoe UI",Arial,sans-serif;fill:#77858c;text-anchor:middle}
+.vh-node-status{font:7px "Segoe UI",Arial,sans-serif;fill:#457965;text-anchor:middle}
+.vh-port{fill:#fff;stroke:#3c8798;stroke-width:1.4}
+.vh-stream-port{fill:#fff;stroke:#a87936;stroke-width:1.5}
+.vh-connecting{fill:#fff2d5!important;stroke:#d28a26!important;stroke-width:3!important}
+#vh-canvas-hint{position:absolute;left:10px;bottom:8px;padding:5px 7px;border:1px solid #d4dade;border-radius:3px;background:#ffffffdf;color:#63727b;font-size:9px;pointer-events:none}
+#vh-connect-banner{position:absolute;left:50%;top:9px;transform:translateX(-50%);z-index:4;padding:7px 12px;border:1px solid #d39742;border-radius:4px;background:#fff8e8;color:#684b19;font-size:10px;display:none}
+#vh-connect-banner.show{display:block}
+#vh-palette{display:flex;align-items:stretch;gap:5px;overflow:auto;min-height:75px;padding:5px 7px;background:#f8f9fa;border-top:1px solid #c4ccd2}
+.vh-palette-group{display:flex;align-items:stretch;gap:4px;padding-right:7px;border-right:1px solid #d9dee1}
+.vh-palette-item{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:65px;padding:4px!important;border-color:#d1d7db!important;background:#fff!important;font-size:8px!important;white-space:nowrap}
+.vh-palette-item svg{width:38px;height:28px}
+.vh-symbol-stroke{fill:none;stroke:#314b5b;stroke-width:2}
+.vh-symbol-fill{fill:#e8f1f4;stroke:#314b5b;stroke-width:2}
+.vh-symbol-accent{fill:none;stroke:#1686a0;stroke-width:1.7}
+#vh-props{overflow:auto;border-left:1px solid #c6cdd2;padding:9px 10px}
+.vh-prop-head{padding-bottom:8px;border-bottom:1px solid #dce1e4;margin-bottom:8px}
+.vh-prop-head strong{display:block;font-size:12px;color:#2e404a}
+.vh-prop-head small{display:block;margin-top:4px;color:#78868e;font-size:9px}
+.vh-prop-section{margin:10px 0 6px;color:#4a7380;font-size:9px;font-weight:800;letter-spacing:.6px}
+.vh-prop-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.vh-prop-field{display:flex;flex-direction:column;gap:3px;padding:6px;border:1px solid #dce1e4;border-radius:3px;background:white}
+.vh-prop-field label{font-size:8px;color:#76838a}
+.vh-prop-field input,.vh-prop-field select{width:100%;min-width:0;padding:5px;border:1px solid #cbd3d7;border-radius:3px;background:#fff;color:#263740;font-size:10px!important}
+.vh-note{margin:7px 0;padding:7px;border:1px solid #dfd8bd;border-radius:3px;background:#fff9e9;color:#705b2b;font-size:9px;line-height:1.5}
+.vh-info-table{width:100%;border-collapse:collapse;font-size:9px}
+.vh-info-table td{padding:5px 3px;border-bottom:1px solid #e3e7e9;vertical-align:top}
+.vh-info-table td:first-child{width:42%;color:#7a878e}
+.vh-info-table td:last-child{color:#33454f;overflow-wrap:anywhere}
+.vh-actions{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.vh-actions button{font-size:9px!important;padding:5px 7px!important}
+.vh-prop-tabs{display:flex;gap:3px;border-bottom:1px solid #d2d8dc;margin:7px 0}
+.vh-prop-tabs button{border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:transparent!important;padding:6px 5px!important;color:#6a7880!important;font-size:8px!important}
+.vh-prop-tabs button.active{border-bottom-color:#18829a!important;color:#176e82!important}
+.vh-list{display:grid;gap:5px}
+.vh-register-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:7px;border:1px solid #d6dce0;border-radius:4px;background:#fff;cursor:pointer}
+.vh-register-row:hover{border-color:#67a6b6;background:#f5fbfc}
+.vh-register-row strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.vh-register-row small{display:block;margin-top:3px;color:#77858d;font-size:8px}
+.vh-register-row .vh-class{align-self:center;color:#64747c;font-size:8px}
+#vh-monitor,#vh-register,#vh-results{display:none;overflow:auto;flex:1;min-height:0;padding:12px;background:#f4f6f7}
+#vh-center[data-mode="monitor"] #vh-canvas-wrap,#vh-center[data-mode="monitor"] #vh-palette,
+#vh-center[data-mode="register"] #vh-canvas-wrap,#vh-center[data-mode="register"] #vh-palette,
+#vh-center[data-mode="results"] #vh-canvas-wrap,#vh-center[data-mode="results"] #vh-palette{display:none}
+#vh-center[data-mode="monitor"] #vh-monitor,#vh-center[data-mode="register"] #vh-register,#vh-center[data-mode="results"] #vh-results{display:block}
+.vh-view-title{margin:0 0 10px;font-size:13px;color:#33434c}
+.vh-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.vh-card{padding:10px;border:1px solid #d5dce0;border-radius:4px;background:#fff}
+.vh-card small{display:block;color:#78858d;font-size:8px;text-transform:uppercase;letter-spacing:.5px}
+.vh-card strong{display:block;margin-top:7px;color:#2a4652;font-size:17px}
+.vh-card span{display:block;margin-top:4px;color:#859199;font-size:8px}
+.vh-trend{width:100%;height:170px;border:1px solid #d5dce0;background:#fff}
+.vh-mode-tabs{display:flex;gap:4px;margin-left:auto}
+.vh-mode-tabs button{font-size:9px!important;padding:5px 7px!important}
+#vh-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 9px;background:#edf0f2;border-top:1px solid #c5cdd2;color:#66747d;font-size:8px;white-space:nowrap;overflow:hidden}
+#vh-bottom span{overflow:hidden;text-overflow:ellipsis}
+#vh-return,#vh-back-workbench{position:fixed;right:14px;top:12px;z-index:500001;display:none;padding:9px 12px;border:1px solid #5d8493;border-radius:4px;background:#203c4d;color:#fff;box-shadow:0 3px 14px #0004;cursor:pointer;font-weight:700}
+body.vh-in-pid #vh-workspace{display:grid}
+body.vh-in-pid>.app{visibility:hidden!important;pointer-events:none!important}
+body.vh-in-pid #vh-return{display:block}
+body.vh-in-3d>.app{visibility:visible!important;pointer-events:auto!important}
+body.vh-in-3d #vh-workspace{display:none}
+body.vh-in-legacy #vh-workspace{display:none}
+body.vh-in-legacy>.app{visibility:visible!important;pointer-events:auto!important}
+body.vh-in-legacy #vh-back-workbench{display:block}
+@media(max-width:1050px){#vh-body{grid-template-columns:200px minmax(0,1fr) 260px}.vh-brand{min-width:180px}}
+@media(max-width:760px){#vh-workspace{grid-template-rows:42px 34px 32px minmax(0,1fr) 23px}.vh-brand{min-width:28px}.vh-brand .vh-brand-copy{display:none}.vh-casetitle{display:none}#vh-body{grid-template-columns:155px minmax(0,1fr)}#vh-props{position:absolute;z-index:3;right:0;bottom:25px;width:min(350px,72vw);height:48%;box-shadow:-4px -3px 12px #0002;border-top:1px solid #bbc5ca;display:none}#vh-props.open{display:block}#vh-toolbar{flex-wrap:wrap;min-height:44px}#vh-status{font-size:8px}#vh-palette{min-height:62px}.vh-palette-item{min-width:55px!important}#vh-bottom{font-size:7px}}
+@media(max-width:500px){#vh-body{grid-template-columns:125px minmax(0,1fr)}#vh-explorer{padding:6px 4px}.vh-tree summary{font-size:9px}#vh-toolbar button{padding:4px 5px;font-size:9px}#vh-toolbar select{max-width:95px}#vh-props{width:84vw}#vh-register{padding:8px}.vh-view-title{font-size:11px}}
+@media print{body.vh-start-workbench>.app{display:none!important}#vh-workspace{position:static;height:100vh;z-index:1}#vh-top,#vh-ribbon,#vh-status,#vh-explorer,#vh-toolbar,#vh-sheet-tabs,#vh-palette,#vh-props,#vh-bottom{display:none!important}#vh-body{display:block}#vh-center{height:100vh}#vh-canvas-wrap{height:100vh}}
+</style>
+<div id="vh-workspace" role="application" aria-label="Varnholt refinery conceptual process simulation workspace">
+  <header id="vh-top">
+    <div class="vh-brand"><span class="vh-mark">V</span><span class="vh-brand-copy">VARNHOLT · PROCESS WORKSPACE<small>MODEL-DERIVED REGISTER · CONCEPTUAL SIMULATION</small></span></div>
+    <div class="vh-casetitle">Case: <b id="vh-case-title">Varnholt teaching case</b></div>
+    <div class="vh-top-actions">
+      <button type="button" id="vh-file-btn">File ▾</button>
+      <button type="button" id="vh-save">Save case</button>
+      <button type="button" id="vh-restore">Restore</button>
+      <button type="button" id="vh-open-3d">3D Refinery</button>
+      <button type="button" id="vh-open-legacy">Legacy P&amp;ID</button>
+    </div>
+  </header>
+  <nav id="vh-ribbon" aria-label="Process simulation ribbon">
+    <button type="button" data-ribbon="home" class="active">Home</button>
+    <button type="button" data-ribbon="simulation">Simulation</button>
+    <button type="button" data-ribbon="flowsheet">Flowsheet</button>
+    <button type="button" data-ribbon="dynamics">Dynamics</button>
+    <button type="button" data-ribbon="equipment">Equipment</button>
+    <button type="button" data-ribbon="streams">Streams</button>
+    <button type="button" data-ribbon="energy">Energy Analysis</button>
+    <button type="button" data-ribbon="utilities">Utilities</button>
+    <button type="button" data-ribbon="results">Results</button>
+    <button type="button" data-ribbon="reports">Reports</button>
+  </nav>
+  <div id="vh-status">
+    <span class="vh-chip"><b>Simulation</b> · Educational</span>
+    <span class="vh-chip"><b>Calculation</b> · <span id="vh-calc-status">Not solved</span></span>
+    <span class="vh-chip vh-warn"><b>Convergence</b> · <span id="vh-conv-status">Not run</span></span>
+    <span class="vh-chip"><b>Active case</b> · <span id="vh-case-status">Local conceptual case</span></span>
+    <span class="vh-chip"><b>Selected unit</b> · <span id="vh-selected-unit">None</span></span>
+    <span class="vh-chip"><b>Selected stream</b> · <span id="vh-selected-stream">None</span></span>
+  </div>
+  <div id="vh-body">
+    <aside id="vh-explorer" class="vh-panel">
+      <div class="vh-panel-title">PROJECT EXPLORER <button type="button" id="vh-props-toggle" title="Show properties">Properties</button></div>
+      <input class="vh-search" id="vh-search" type="search" placeholder="Search model groups or areas">
+      <div class="vh-tree" id="vh-tree"></div>
+      <div class="vh-help"><b>Data boundary</b><br>Names, groups, mesh counts and locations come from the supplied GLB inventory. Process routes are engineering-inferred, not verified plant piping. All operating values are editable teaching assumptions, not measurements.</div>
+    </aside>
+    <main id="vh-center" data-mode="flowsheet">
+      <div id="vh-toolbar">
+        <button type="button" id="vh-run" title="Run simplified material-balance calculation">Run case ▶</button>
+        <button type="button" id="vh-fit">Fit</button>
+        <button type="button" id="vh-zoom-out">−</button>
+        <button type="button" id="vh-zoom-in">＋</button>
+        <span class="vh-tool-sep"></span>
+        <button type="button" id="vh-connect">Connect</button>
+        <select id="vh-link-kind" aria-label="New link type"><option value="material">Material stream</option><option value="energy">Energy stream</option><option value="recycle">Recycle stream</option></select>
+        <button type="button" id="vh-add-sheet">New flowsheet</button>
+        <button type="button" id="vh-copy-sheet">Copy sheet</button>
+        <button type="button" id="vh-split-toggle">Split view</button>
+        <button type="button" id="vh-export-svg">SVG</button>
+        <button type="button" id="vh-export-png">PNG</button>
+        <button type="button" id="vh-export-csv">CSV</button>
+        <div class="vh-mode-tabs">
+          <button type="button" data-mode="flowsheet" class="active">Flowsheet</button>
+          <button type="button" data-mode="monitor">Monitoring</button>
+          <button type="button" data-mode="register">Equipment register</button>
+          <button type="button" data-mode="results">Results</button>
+        </div>
+      </div>
+      <div id="vh-sheet-tabs"></div>
+      <div id="vh-canvas-wrap">
+        <div id="vh-connect-banner">Choose a source node, then a destination node. Press Escape to cancel.</div>
+        <svg id="vh-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive process flowsheet"></svg>
+        <div id="vh-split-pane"><div class="vh-split-title"><span>SECOND FLOWSHEET · SELECT TO INSPECT</span><select id="vh-split-select" aria-label="Second flowsheet"></select></div><svg id="vh-svg-split" xmlns="http://www.w3.org/2000/svg" aria-label="Second flowsheet preview"></svg></div>
+        <div id="vh-canvas-hint">Drag nodes to reposition · drag empty canvas to pan · wheel to zoom · select a line or node for properties</div>
+      </div>
+      <div id="vh-palette" aria-label="Model palette"></div>
+      <section id="vh-monitor"></section>
+      <section id="vh-register"></section>
+      <section id="vh-results"></section>
+    </main>
+    <aside id="vh-props" class="vh-panel" aria-label="Selected item properties"></aside>
+  </div>
+  <footer id="vh-bottom"><span id="vh-bottom-left">Ready · no live process connection</span><span id="vh-bottom-mid">Source inventory: 155 model groups · 39 zones</span><span id="vh-bottom-right">CONCEPTUAL · NOT AN AS-BUILT DRAWING OR CONTROL SYSTEM</span></footer>
+</div>
+<button type="button" id="vh-return">← Back to 3D refinery</button>
+<button type="button" id="vh-back-workbench">← Back to simulation workspace</button>
+<script id="vh-workspace-script">
+(()=>{'use strict';
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const zones=JSON.parse($('#zones-data').textContent), assets=JSON.parse($('#equipment-data').textContent), zoneById=new Map(zones.map(z=>[z.id,z]));
+const key='varnholt-process-workspace-v1', components=['Methane','Ethane','Propane','n-Butane','i-Butane','n-Pentane','n-Hexane','Benzene','Toluene','Water','Hydrogen Sulfide','Hydrogen','Petroleum pseudo-component'];
+const categoryOf=a=>{const t=(a.name+' '+a.id+' '+a.type+' '+(a.zoneId||'')).toLowerCase();if(/pump|compressor|blower/.test(t))return'Rotating equipment';if(/column|tower|fractionator|stripper|absorber/.test(t))return'Separation equipment';if(/exchanger|cooler|condenser|heater|furnace|boiler/.test(t))return'Heat-transfer equipment';if(/tank|storage|bullet|spherical/.test(t))return'Storage equipment';if(/vessel|drum|separator|reactor/.test(t))return'Process equipment';if(/flare|relief|fire|psv/.test(t))return'Safety systems';if(/instrument|indicator|controller|valve/.test(t))return'Instrumentation / flow control';if(/electrical|substation|transformer|generator/.test(t))return'Electrical systems';if(/building|office|admin|canteen|gate|road|warehouse|laboratory|control room/.test(t))return'Buildings / infrastructure';if(/pipe|rack|loading|utility|cooling|water|steam/.test(t))return'Utilities / infrastructure';return'Unclassified model group';};
+const symbolType=a=>{const t=(a.name+' '+a.id+' '+a.type).toLowerCase();if(/pressure indicator|flow indicator|temperature indicator|level indicator|instrument/.test(t))return'indicator';if(/psv|relief valve|safety valve/.test(t))return'psv';if(/pump/.test(t))return'pump';if(/compressor|blower/.test(t))return'compressor';if(/column|tower|fractionator|stripper|absorber/.test(t))return'column';if(/exchanger|cooler|condenser/.test(t))return'exchanger';if(/heater|furnace|boiler|incinerator/.test(t))return'heater';if(/tank|storage|bullet|spherical/.test(t))return'tank';if(/separator|drum|vessel/.test(t))return'vessel';if(/reactor|hydrotreater|reformer/.test(t))return'reactor';if(/valve/.test(t))return'valve';if(/flare|stack/.test(t))return'flare';if(/pipe|rack/.test(t))return'pipe';if(/building|office|admin|canteen|gate|road|warehouse|laboratory|control room/.test(t))return'structure';return'group';};
+const newStreamProps=()=>({temperature:45,pressure:2,massFlow:1000,molarFlow:8.333,molecularWeight:120,density:750,volumeFlow:1.333,vaporFraction:.05,enthalpy:110,cp:2.1,composition:{'Petroleum pseudo-component':100},basis:'Assumed teaching value'});
+const mkNode=(uid,name,type,extra={})=>({uid,name,type,x:0,y:0,...extra});
+const mkEdge=(fromId,toId,kind='material',extra={})=>({id:'e_'+Math.random().toString(36).slice(2,10),fromId,toId,kind,tag:'',confidence:'Engineering-inferred',share:1,props:newStreamProps(),overridden:false,...extra});
+const routeRecipes={
+ cdu:{order:['cdu_crude_heater_46','cdu_atmospheric_column_45','cdu_vacuum_heater_49','cdu_vacuum_column_48'],feed:'Crude feed',product:'Vacuum bottoms / product outlet',side:[{after:'cdu_atmospheric_column_45',name:'Atmospheric cuts outlet'}],fuel:['cdu_crude_heater_46','cdu_vacuum_heater_49']},
+ coker:{order:['coker_heater_52','coker_drums_50','coker_fractionator_51'],feed:'Coker feed',product:'Coker products outlet',fuel:['coker_heater_52']},
+ amine:{order:['amine_unit_3'],feed:'Sour gas feed',product:'Treated gas outlet',side:[{after:'amine_unit_3',name:'Acid gas outlet',share:.5}]},
+ alkylation:{order:['alky_equipment_2','alky_columns_1'],feed:'Alkylation feed',product:'Alkylate product outlet'},
+ fcc:{order:['fcc_reactor_63','fcc_fractionator_61','fcc_gas_plant_62'],feed:'FCC feed',product:'Product streams outlet'},
+ reforming:{order:['reformer_heater_102','reformer_reactors_103'],feed:'Reformer feed',product:'Reformate outlet',fuel:['reformer_heater_102']},
+ sulfur_recovery:{order:['sru_unit_118','sru_incinerator_stack_117'],feed:'Acid gas feed',product:'Tail gas / stack outlet'}
+};
+function makeSheet(z){
+ const source=assets.filter(a=>a.zoneId===z.id),recipe=routeRecipes[z.id],actualById=new Map(source.map(a=>[a.id,a]));
+ const nodes=source.map(a=>mkNode(a.id,a.name,symbolType(a),{assetId:a.id,origin:'model',modelType:a.type,zoneId:a.zoneId}));
+ const edges=[];let processNodes=[];
+ if(recipe&&recipe.order.every(id=>actualById.has(id))){
+  processNodes=recipe.order.map(id=>id);
+  const support=nodes.filter(n=>!processNodes.includes(n.uid));
+  const sourceId='boundary_'+z.id+'_feed',productId='boundary_'+z.id+'_product';
+  nodes.push(mkNode(sourceId,recipe.feed,'boundary',{boundaryType:'feed',origin:'inferred'}),mkNode(productId,recipe.product,'boundary',{boundaryType:'product',origin:'inferred'}));
+  const orderNodes=processNodes.map(id=>nodes.find(n=>n.uid===id));
+  edges.push(mkEdge(sourceId,orderNodes[0].uid,'material',{sourceFeed:true,share:1}));
+  for(let i=0;i<orderNodes.length-1;i++)edges.push(mkEdge(orderNodes[i].uid,orderNodes[i+1].uid,'material'));
+  edges.push(mkEdge(orderNodes[orderNodes.length-1].uid,productId,'material'));
+  for(const side of recipe.side||[]){const after=nodes.find(n=>n.uid===side.after);if(!after)continue;const sid='boundary_'+z.id+'_side_'+edges.length;nodes.push(mkNode(sid,side.name,'boundary',{boundaryType:'product',origin:'inferred'}));edges.push(mkEdge(after.uid,sid,'material',{share:side.share??.5}));const main=edges.find(e=>e.fromId===after.uid&&e.kind==='material'&&e.toId!==sid);if(main&&side.share!==undefined)main.share=1-side.share;}
+  for(const fuelId of recipe.fuel||[]){const target=nodes.find(n=>n.uid===fuelId);if(!target)continue;const fid='boundary_'+z.id+'_fuel_'+fuelId;nodes.push(mkNode(fid,'Fuel gas utility (inferred)','boundary',{boundaryType:'utility',origin:'inferred'}));edges.push(mkEdge(fid,target.uid,'energy',{confidence:'Engineering-inferred',label:'Fuel gas · conceptual',props:{powerKW:null,basis:'Not sized'}}));}
+  // Keep other groups visible as model-derived support assets, without inventing process links.
+  support.forEach((n,i)=>{n.support=true;n.x=245+(i%4)*190;n.y=500+Math.floor(i/4)*140;});
+ }
+ let ordered=nodes.filter(n=>n.origin==='model');
+ if(processNodes.length){ordered.sort((a,b)=>{const ia=processNodes.indexOf(a.uid),ib=processNodes.indexOf(b.uid);if(ia>=0&&ib>=0)return ia-ib;if(ia>=0)return-1;if(ib>=0)return 1;return(a.x-b.x)||a.name.localeCompare(b.name)});}
+ else ordered.sort((a,b)=>{const A=assets.find(x=>x.id===a.assetId),B=assets.find(x=>x.id===b.assetId);return((A?.center?.[0]||0)-(B?.center?.[0]||0))||a.name.localeCompare(b.name)});
+ let xx=240;ordered.forEach((n,i)=>{if(n.support)return;n.x=xx;n.y=290;xx+=190;});
+ const feed=nodes.find(n=>n.boundaryType==='feed');if(feed){feed.x=55;feed.y=315;}
+ const products=nodes.filter(n=>n.boundaryType==='product');products.forEach((n,i)=>{n.x=xx+45;n.y=310+i*145;});
+ const fuels=nodes.filter(n=>n.boundaryType==='utility');fuels.forEach(n=>{const e=edges.find(x=>x.fromId===n.uid);const t=nodes.find(x=>x.uid===e?.toId);n.x=(t?.x||330)-5;n.y=(t?.y||290)+145;});
+ const edgeIdx={material:0,energy:0,recycle:0};edges.forEach(e=>{edgeIdx[e.kind]=(edgeIdx[e.kind]||0)+1;e.tag=(e.confidence==='Engineering-inferred'?'INF':'SIM')+'-'+({material:'M',energy:'E',recycle:'R'}[e.kind]||'M')+'-'+String(edgeIdx[e.kind]).padStart(3,'0');});
+ return{id:z.id,name:z.nameEn,zoneId:z.id,nodes,edges,params:{},status:'Not solved',message:recipe?'Engineering-inferred starter topology; check every connection.':'No process connections inferred from the available model names.',version:1};
+}
+const initSheets=zones.map(makeSheet);
+const processIds=Object.keys(routeRecipes).filter(id=>initSheets.some(s=>s.id===id));
+const defaultId=processIds.includes('cdu')?'cdu':(processIds[0]||initSheets[0]?.id);
+let app={sheets:initSheets,openSheetIds:[defaultId],currentSheetId:defaultId,mode:'flowsheet',selection:null,query:'',linking:false,linkStart:null,linkKind:'material',status:'Not solved',convergence:'Not run',lastResult:null,trendRange:'1h',allowOldPid:false};
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Array.isArray(saved.sheets)&&saved.sheets.length){const valid=new Set(initSheets.map(s=>s.id));app.sheets=saved.sheets.filter(s=>valid.has(s.id)||String(s.id).startsWith('user_'));if(!app.sheets.some(s=>s.id===defaultId))app.sheets.unshift(initSheets.find(s=>s.id===defaultId));app.openSheetIds=(saved.openSheetIds||[defaultId]).filter(id=>app.sheets.some(s=>s.id===id));if(!app.openSheetIds.length)app.openSheetIds=[defaultId];app.currentSheetId=app.sheets.some(s=>s.id===saved.currentSheetId)?saved.currentSheetId:app.openSheetIds[0];app.mode=saved.mode||'flowsheet';app.status=saved.status||'Not solved';app.convergence=saved.convergence||'Not run';app.lastResult=saved.lastResult||null;}}catch(e){console.warn('Could not restore local teaching case',e);}
+const sheet=()=>app.sheets.find(s=>s.id===app.currentSheetId)||app.sheets[0];
+const currentSelection=()=>{const s=sheet();if(!app.selection)return null;if(app.selection.type==='edge')return s.edges.find(e=>e.id===app.selection.id);return s.nodes.find(n=>n.uid===app.selection.id);};
+const sourceAsset=n=>n?.assetId?assets.find(a=>a.id===n.assetId):null;
+const zoneName=id=>zoneById.get(id)?.nameEn||id||'Unassigned';
+const fmt=(v,d=1)=>Number.isFinite(Number(v))?Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function remember(){try{localStorage.setItem(key,JSON.stringify({sheets:app.sheets,openSheetIds:app.openSheetIds,currentSheetId:app.currentSheetId,mode:app.mode,status:app.status,convergence:app.convergence,lastResult:app.lastResult}));}catch(e){console.warn('Local case could not be saved',e);}}
+function selectNode(uid){app.selection={type:'node',id:uid};renderAll();}
+function selectEdge(id){app.selection={type:'edge',id};renderAll();}
+function updateStatus(){const c=$('#vh-calc-status'),v=$('#vh-conv-status');c.textContent=app.status;v.textContent=app.convergence;$('#vh-selected-unit').textContent=app.selection?.type==='node'?(sheet().nodes.find(n=>n.uid===app.selection.id)?.name||'None'):'None';$('#vh-selected-stream').textContent=app.selection?.type==='edge'?(sheet().edges.find(e=>e.id===app.selection.id)?.tag||'None'):'None';}
+function groupTree(){
+ const q=app.query.toLowerCase(),filtered=assets.filter(a=>(a.name+' '+a.id+' '+a.type+' '+zoneName(a.zoneId)).toLowerCase().includes(q));
+ const byCategory=new Map();assets.forEach(a=>{const c=categoryOf(a);if(!byCategory.has(c))byCategory.set(c,[]);byCategory.get(c).push(a);});
+ const sections=[
+  ['Simulation Case',`<button class="vh-tree-row" data-view="flowsheet">Varnholt teaching case<small>Local · simplified calculations</small></button>`],
+  ['Components',`<button class="vh-tree-row" data-view="components">Hydrocarbon library<small>${components.length} editable component labels</small></button>`],
+  ['Fluid Packages',`<button class="vh-tree-row" data-view="thermo">Constant-Cp teaching basis<small>No equation of state / property package</small></button>`],
+  ['Flowsheets',app.sheets.map(s=>`<button class="vh-tree-row ${s.id===app.currentSheetId?'active':''}" data-sheet="${esc(s.id)}">${esc(s.name)}<small>${s.nodes.filter(n=>n.origin==='model').length} source groups · ${s.edges.length} conceptual links</small></button>`).join('')],
+  ['Process Units',zones.filter(z=>processIds.includes(z.id)).map(z=>`<button class="vh-tree-row" data-sheet="${esc(z.id)}">${esc(z.nameEn)}<small>Model zone ${String(z.number).padStart(2,'0')}</small></button>`).join('')],
+  ['Equipment',`<button class="vh-tree-row" data-view="register">All model groups<small>${assets.length} model-derived records</small></button>`],
+  ['Material Streams',`<button class="vh-tree-row" data-stream-kind="material">Current flowsheet · ${sheet().edges.filter(e=>e.kind==='material').length} material</button>`],
+  ['Energy Streams',`<button class="vh-tree-row" data-stream-kind="energy">Current flowsheet · ${sheet().edges.filter(e=>e.kind==='energy').length} energy</button>`],
+  ['Recycle Streams',`<button class="vh-tree-row" data-stream-kind="recycle">Current flowsheet · ${sheet().edges.filter(e=>e.kind==='recycle').length} recycle</button>`],
+  ['Controllers',`<button class="vh-tree-row" data-info="No controller objects are present in the supplied model.">No source controllers<small>Not configured</small></button>`],
+  ['Logical Operations',`<button class="vh-tree-row" data-info="No logical-operation objects are present in the supplied model.">No source logic objects<small>Not configured</small></button>`],
+  ['Results',`<button class="vh-tree-row" data-view="results">Calculation results<small>${esc(app.status)}</small></button>`],
+  ['Reports',`<button class="vh-tree-row" data-report="1">Export case report<small>CSV summary</small></button>`]
+ ];
+ if(q){const rows=filtered.map(a=>`<button class="vh-tree-row" data-asset="${esc(a.id)}">${esc(a.name)}<small>${esc(zoneName(a.zoneId))} · ${esc(categoryOf(a))}</small></button>`).join('');$('#vh-tree').innerHTML=`<details open><summary>Search results · ${filtered.length}</summary>${rows||'<div class="vh-help">No matching model group.</div>'}</details>`;}
+ else $('#vh-tree').innerHTML=sections.map(([title,body],i)=>`<details ${i<4?'open':''}><summary>${esc(title)}</summary>${body||'<div class="vh-help">No items in the supplied model.</div>'}</details>`).join('');
+ $('#vh-tree').querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>openSheet(b.dataset.sheet));
+ $('#vh-tree').querySelectorAll('[data-asset]').forEach(b=>b.onclick=()=>{const a=assets.find(x=>x.id===b.dataset.asset);if(a){openSheet(a.zoneId);selectNode(a.id);}});
+ $('#vh-tree').querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(b.dataset.view==='components'||b.dataset.view==='thermo'){infoPanel(b.dataset.view);return;}setMode(b.dataset.view==='register'?'register':'flowsheet')});
+ $('#vh-tree').querySelectorAll('[data-stream-kind]').forEach(b=>b.onclick=()=>{const e=sheet().edges.find(x=>x.kind===b.dataset.streamKind);if(e)selectEdge(e.id);else toast('No stream of this type is in the active flowsheet.');});
+ $('#vh-tree').querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>toast(b.dataset.info));
+ $('#vh-tree').querySelectorAll('[data-report]').forEach(b=>b.onclick=exportReport);
+}
+function openSheet(id){if(!app.sheets.some(s=>s.id===id))return;if(!app.openSheetIds.includes(id))app.openSheetIds.push(id);app.currentSheetId=id;app.selection=null;app.mode='flowsheet';renderAll();remember();}
+function renderSheetTabs(){$('#vh-sheet-tabs').innerHTML=app.openSheetIds.map(id=>{const s=app.sheets.find(x=>x.id===id);return s?`<button type="button" data-tab-sheet="${esc(id)}" class="${id===app.currentSheetId?'active':''}">${esc(s.name)} ×</button>`:''}).join('');$('#vh-sheet-tabs').querySelectorAll('button').forEach(b=>b.onclick=e=>{if(e.offsetX>b.clientWidth-19){app.openSheetIds=app.openSheetIds.filter(id=>id!==b.dataset.tabSheet);if(!app.openSheetIds.length)app.openSheetIds=[defaultId];if(!app.openSheetIds.includes(app.currentSheetId))app.currentSheetId=app.openSheetIds[app.openSheetIds.length-1];renderAll();remember();}else openSheet(b.dataset.tabSheet);});}
+function svgSymbol(type,cx,cy){
+ const s='#314b5b',a='#1686a0',f='#e8f1f4';
+ if(type==='pump')return `<path d="M${cx-29} ${cy}H${cx-15}" class="vh-symbol-stroke"/><circle cx="${cx}" cy="${cy}" r="16" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx-7} ${cy-10}L${cx+11} ${cy}L${cx-7} ${cy+10}Z" fill="${a}" stroke="${s}" stroke-width="1.4"/><path d="M${cx+16} ${cy}H${cx+29}" class="vh-symbol-stroke"/>`;
+ if(type==='compressor')return `<path d="M${cx-30} ${cy}H${cx-15}" class="vh-symbol-stroke"/><path d="M${cx-13} ${cy-15}L${cx+15} ${cy}L${cx-13} ${cy+15}Z" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx+15} ${cy}H${cx+30}" class="vh-symbol-stroke"/><path d="M${cx-6} ${cy-9}L${cx+8} ${cy}L${cx-6} ${cy+9}" class="vh-symbol-accent"/>`;
+ if(type==='column')return `<path d="M${cx} ${cy-23}V${cy-16}M${cx} ${cy+16}V${cy+23}" class="vh-symbol-stroke"/><path d="M${cx-13} ${cy-15}Q${cx} ${cy-24} ${cx+13} ${cy-15}V${cy+15}Q${cx} ${cy+24} ${cx-13} ${cy+15}Z" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx-12} ${cy-7}H${cx+12}M${cx-12} ${cy}H${cx+12}M${cx-12} ${cy+7}H${cx+12}M${cx+13} ${cy-5}h10M${cx+13} ${cy+7}h8" class="vh-symbol-accent"/>`;
+ if(type==='exchanger')return `<path d="M${cx-31} ${cy-10}H${cx-20}M${cx+20} ${cy+10}H${cx+31}" class="vh-symbol-stroke"/><rect x="${cx-20}" y="${cy-15}" width="40" height="30" rx="14" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx-12} ${cy-10}L${cx+12} ${cy+10}M${cx-12} ${cy+10}L${cx+12} ${cy-10}M${cx-8} ${cy}H${cx+8}" class="vh-symbol-accent"/>`;
+ if(type==='heater')return `<path d="M${cx-29} ${cy}H${cx-18}M${cx+18} ${cy}H${cx+29}" class="vh-symbol-stroke"/><rect x="${cx-18}" y="${cy-17}" width="36" height="34" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx-10} ${cy+10}Q${cx-17} ${cy+1} ${cx-7} ${cy-9}Q${cx-9} ${cy-1} ${cx} ${cy-12}Q${cx+9} ${cy-3} ${cx+6} ${cy+5}Q${cx+15} ${cy+1} ${cx+10} ${cy+11}Z" fill="none" stroke="${a}" stroke-width="2"/>`;
+ if(type==='tank')return `<path d="M${cx-20} ${cy-10}Q${cx} ${cy-27} ${cx+20} ${cy-10}V${cy+14}Q${cx} ${cy+22} ${cx-20} ${cy+14}Z" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx-20} ${cy-10}Q${cx} ${cy+2} ${cx+20} ${cy-10}M${cx-11} ${cy+19}v5m22-5v5" class="vh-symbol-accent"/>`;
+ if(type==='vessel')return `<path d="M${cx-29} ${cy}H${cx-21}M${cx+21} ${cy}H${cx+29}" class="vh-symbol-stroke"/><rect x="${cx-21}" y="${cy-13}" width="42" height="26" rx="12" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx-11} ${cy-8}V${cy+8}M${cx+11} ${cy-8}V${cy+8}" class="vh-symbol-accent"/>`;
+ if(type==='reactor')return `<path d="M${cx} ${cy-24}V${cy-16}M${cx} ${cy+16}V${cy+24}" class="vh-symbol-stroke"/><path d="M${cx-16} ${cy-13}Q${cx} ${cy-22} ${cx+16} ${cy-13}V${cy+13}Q${cx} ${cy+22} ${cx-16} ${cy+13}Z" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx-10} ${cy-7}H${cx+10}M${cx-10} ${cy}H${cx+10}M${cx-10} ${cy+7}H${cx+10}M${cx} ${cy-10}v20" class="vh-symbol-accent"/>`;
+ if(type==='valve')return `<path d="M${cx-30} ${cy}H${cx-12}M${cx+12} ${cy}H${cx+30}" class="vh-symbol-stroke"/><path d="M${cx-12} ${cy-12}L${cx} ${cy}L${cx-12} ${cy+12}ZM${cx+12} ${cy-12}L${cx} ${cy}L${cx+12} ${cy+12}Z" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx} ${cy-12}V${cy-22}H${cx+10}" class="vh-symbol-accent"/>`;
+  if(type==='psv')return `<path d="M${cx-30} ${cy+5}H${cx-12}M${cx+12} ${cy+5}H${cx+30}" class="vh-symbol-stroke"/><path d="M${cx-12} ${cy-7}L${cx} ${cy+5}L${cx-12} ${cy+17}ZM${cx+12} ${cy-7}L${cx} ${cy+5}L${cx+12} ${cy+17}Z" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx} ${cy-7}V${cy-18}M${cx-9} ${cy-18}H${cx+9}M${cx-6} ${cy-23}H${cx+6}" class="vh-symbol-accent"/>`;
+  if(type==='indicator')return `<path d="M${cx} ${cy+16}V${cy+26}" class="vh-symbol-stroke"/><circle cx="${cx}" cy="${cy-2}" r="19" fill="#fff" stroke="${s}" stroke-width="2"/><path d="M${cx-10} ${cy+4}A12 12 0 0 1 ${cx+10} ${cy+4}M${cx} ${cy-2}l8-8" class="vh-symbol-accent"/><circle cx="${cx}" cy="${cy-2}" r="2" fill="${a}"/>`;
+  if(type==='mixer')return `<path d="M${cx-29} ${cy}H${cx-19}M${cx+19} ${cy}H${cx+29}" class="vh-symbol-stroke"/><rect x="${cx-19}" y="${cy-14}" width="38" height="28" rx="8" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx} ${cy-11}V${cy+8}m-7-5 7 5 7-5M${cx-12} ${cy+20}h24" class="vh-symbol-accent"/>`;
+  if(type==='tee')return `<path d="M${cx-28} ${cy}H${cx+28}M${cx} ${cy}V${cy+22}" class="vh-symbol-stroke"/><circle cx="${cx}" cy="${cy}" r="5" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+  if(type==='splitter')return `<circle cx="${cx}" cy="${cy}" r="6" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx-29} ${cy}H${cx-6}M${cx+6} ${cy}L${cx+28} ${cy-15}M${cx+6} ${cy}L${cx+28} ${cy+15}" class="vh-symbol-stroke"/><circle cx="${cx+28}" cy="${cy-15}" r="3" fill="${a}"/><circle cx="${cx+28}" cy="${cy+15}" r="3" fill="${a}"/>`;
+ if(type==='flare')return `<path d="M${cx-22} ${cy+17}L${cx-13} ${cy-6}H${cx+13}L${cx+22} ${cy+17}Z" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${cx} ${cy-6}V${cy-23}M${cx-8} ${cy-23}H${cx+8}M${cx-12} ${cy+7}H${cx+12}" class="vh-symbol-accent"/>`;
+ if(type==='structure'||type==='pipe')return `<path d="M${cx-24} ${cy+15}V${cy-18}H${cx+24}V${cy+15}M${cx-30} ${cy+15}H${cx+30}M${cx-24} ${cy-6}H${cx+24}M${cx-10} ${cy-18}V${cy+15}M${cx+10} ${cy-18}V${cy+15}" class="vh-symbol-stroke"/><path d="M${cx-20} ${cy+9}H${cx+20}" class="vh-symbol-accent"/>`;
+ return `<circle cx="${cx-11}" cy="${cy}" r="9" fill="${f}" stroke="${s}" stroke-width="1.8"/><circle cx="${cx+11}" cy="${cy}" r="9" fill="${f}" stroke="${s}" stroke-width="1.8"/><path d="M${cx-2} ${cy}H${cx+2}" class="vh-symbol-accent"/>`;
+}
+const nodeW=150,nodeH=112,boundW=120,boundH=68;
+function anchor(n,side){const w=n.type==='boundary'?boundW:nodeW,h=n.type==='boundary'?boundH:nodeH;return{x:n.x+(side==='right'?w:0),y:n.y+h/2};}
+function pathFor(a,b){const A=anchor(a,'right'),B=anchor(b,'left'),mid=(A.x+B.x)/2;return`M${A.x} ${A.y}H${mid}V${B.y}H${B.x}`;}
+function nodeMarkup(n){
+ const w=n.type==='boundary'?boundW:nodeW,h=n.type==='boundary'?boundH:nodeH;
+ const cls=['vh-node',n.type==='boundary'?'boundary':'',n.support?'support':'',app.selection?.type==='node'&&app.selection.id===n.uid?'selected':'',app.linkStart===n.uid?'connecting':''].filter(Boolean).join(' ');
+ if(n.type==='boundary')return`<g class="${cls}" data-node-id="${esc(n.uid)}" transform="translate(${n.x} ${n.y})"><rect class="vh-node-box" width="${w}" height="${h}" rx="4"/><circle cx="22" cy="34" r="10" fill="#fff" stroke="#3d8797" stroke-width="1.5"/><path d="M16 34h12m-5-5 5 5-5 5" fill="none" stroke="#3d8797" stroke-width="1.5"/><text class="vh-node-title" x="${w/2}" y="18">${esc(n.name.length>21?n.name.slice(0,20)+'…':n.name)}</text><text class="vh-node-tag" x="${w/2}" y="58">${n.boundaryType==='feed'?'FEED · INFERRED':n.boundaryType==='product'?'PRODUCT · INFERRED':'UTILITY · INFERRED'}</text><circle class="vh-port" cx="${w}" cy="${h/2}" r="4"/><circle class="vh-port" cx="0" cy="${h/2}" r="4"/></g>`;
+ const a=sourceAsset(n),type=a?symbolType(a):(n.kind||'group'),tag=a?(a.tagNumber||'NO SOURCE TAG'):(n.tag||'USER-DEFINED');
+ return`<g class="${cls}" data-node-id="${esc(n.uid)}" transform="translate(${n.x} ${n.y})"><rect class="vh-node-box" width="${w}" height="${h}" rx="4"/><text class="vh-node-tag" x="${w/2}" y="14">${esc(tag)}</text><g>${svgSymbol(type,w/2,48)}</g><text class="vh-node-title" x="${w/2}" y="82">${esc(n.name.length>25?n.name.slice(0,24)+'…':n.name)}</text><text class="vh-node-status" x="${w/2}" y="98">${n.support?'MODEL GROUP · UNLINKED':'MODEL-DERIVED GROUP'}</text><circle class="vh-port" cx="0" cy="${h/2}" r="4"/><circle class="vh-port" cx="${w}" cy="${h/2}" r="4"/></g>`;
+}
+let viewBox={x:0,y:0,w:1500,h:680},pointer=null,splitEnabled=false,splitSheetId=null;
+function fitGraph(){
+ const ns=sheet().nodes;if(!ns.length){viewBox={x:0,y:0,w:1200,h:650};return;}
+ const maxX=Math.max(...ns.map(n=>n.x+(n.type==='boundary'?boundW:nodeW))),maxY=Math.max(...ns.map(n=>n.y+(n.type==='boundary'?boundH:nodeH))),minX=Math.min(0,...ns.map(n=>n.x)),minY=Math.min(0,...ns.map(n=>n.y));
+ viewBox={x:minX-35,y:minY-35,w:Math.max(1000,maxX-minX+90),h:Math.max(580,maxY-minY+90)};
+}
+function drawGraph(){
+ const s=sheet(),svg=$('#vh-svg');
+ if(!s)return;const defs=`<defs><marker id="vh-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#41859b"/></marker></defs>`;
+ let edges=s.edges.map(e=>{const a=s.nodes.find(n=>n.uid===e.fromId),b=s.nodes.find(n=>n.uid===e.toId);if(!a||!b)return'';const cls=['vh-edge',e.kind,app.selection?.type==='edge'&&app.selection.id===e.id?'selected':''].join(' '),p=pathFor(a,b),mid=(anchor(a,'right').x+anchor(b,'left').x)/2,sy=(anchor(a,'right').y+anchor(b,'left').y)/2;return`<g data-edge-id="${esc(e.id)}"><path class="${cls}" d="${p}"/><text class="vh-edge-label" x="${mid}" y="${sy-8}" text-anchor="middle">${esc(e.tag||'UNTAGGED')} · ${esc(e.kind.toUpperCase())}</text><text class="vh-edge-sub" x="${mid}" y="${sy+7}" text-anchor="middle">${esc(e.confidence||'User-defined')}</text></g>`;}).join('');
+ svg.setAttribute('viewBox',`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`);
+ svg.innerHTML=defs+`<rect x="${viewBox.x}" y="${viewBox.y}" width="${viewBox.w}" height="${viewBox.h}" fill="transparent" data-canvas-bg="1"/>`+edges+s.nodes.map(nodeMarkup).join('');
+ $('#vh-canvas-hint').textContent=s.edges.length?`${s.name} · ${s.nodes.filter(n=>n.origin==='model').length} model groups · dashed/INF connections are inferred`:`${s.name} · model groups shown without asserted process links; add streams to build a hypothesis`;
+ drawSplitGraph();
+}
+function drawSplitGraph(){
+ const pane=$('#vh-split-pane'),sel=$('#vh-split-select'),other=$('#vh-svg-split');
+ if(!splitEnabled){$('#vh-canvas-wrap').classList.remove('split');return;}
+ let candidates=app.sheets.filter(x=>x.id!==app.currentSheetId);
+ if(!candidates.length){$('#vh-canvas-wrap').classList.remove('split');return;}
+ if(!candidates.some(x=>x.id===splitSheetId))splitSheetId=candidates.find(x=>x.id==='coker')?.id||candidates[0].id;
+ $('#vh-canvas-wrap').classList.add('split');
+ const active=app.sheets.find(x=>x.id===splitSheetId)||candidates[0];
+ sel.innerHTML=candidates.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');sel.value=active.id;
+ const ns=active.nodes, maxX=ns.length?Math.max(...ns.map(n=>n.x+(n.type==='boundary'?boundW:nodeW))):900,maxY=ns.length?Math.max(...ns.map(n=>n.y+(n.type==='boundary'?boundH:nodeH))):500,minX=ns.length?Math.min(0,...ns.map(n=>n.x)):0,minY=ns.length?Math.min(0,...ns.map(n=>n.y)):0;
+ const vb={x:minX-30,y:minY-30,w:Math.max(850,maxX-minX+65),h:Math.max(560,maxY-minY+65)};
+ const defs=`<defs><marker id="vh-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#41859b"/></marker></defs>`;
+ const edges=active.edges.map(e=>{const a=ns.find(n=>n.uid===e.fromId),b=ns.find(n=>n.uid===e.toId);if(!a||!b)return'';const A=anchor(a,'right'),B=anchor(b,'left'),mid=(A.x+B.x)/2,sy=(A.y+B.y)/2;return`<g data-edge-id="${esc(e.id)}"><path class="vh-edge ${esc(e.kind)}" d="${pathFor(a,b)}"/><text class="vh-edge-label" x="${mid}" y="${sy-8}" text-anchor="middle">${esc(e.tag)} · ${esc(e.kind.toUpperCase())}</text></g>`;}).join('');
+ other.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);other.innerHTML=defs+`<rect x="${vb.x}" y="${vb.y}" width="${vb.w}" height="${vb.h}" fill="transparent"/>`+edges+ns.map(nodeMarkup).join('');
+}
+$('#vh-split-select').onchange=e=>{splitSheetId=e.target.value;drawSplitGraph();};
+$('#vh-svg-split').addEventListener('click',e=>{if(!splitEnabled)return;const node=e.target.closest('[data-node-id]'),edge=e.target.closest('[data-edge-id]');if(!node&&!edge)return;app.currentSheetId=splitSheetId;if(!app.openSheetIds.includes(splitSheetId))app.openSheetIds.push(splitSheetId);app.selection=node?{type:'node',id:node.dataset.nodeId}:{type:'edge',id:edge.dataset.edgeId};renderAll();remember();});
+function itemSVG(type){return`<svg viewBox="0 0 64 40" aria-hidden="true"><g transform="translate(32 20)">${svgSymbol(type,0,0)}</g></svg>`;}
+const palette=[['Mixers / splitters',[['Mixer','mixer'],['Tee','tee'],['Splitter','splitter']]],['Separators',[['Flash drum','vessel'],['Three-phase separator','vessel']]],['Heat transfer',[['Exchanger','exchanger'],['Heater','heater'],['Cooler','exchanger']]],['Columns / reactors',[['Distillation column','column'],['Reactor','reactor']]],['Pressure / storage',[['Centrifugal pump','pump'],['Compressor','compressor'],['Control valve','valve'],['PSV','psv'],['Storage tank','tank']]],['Instrumentation',[['Pressure indicator','indicator'],['Temperature indicator','indicator'],['Flow indicator','indicator'],['Level indicator','indicator']]],['Connections',[['Feed / outlet','boundary'],['Material stream','stream'],['Energy stream','energy']]]];
+function renderPalette(){$('#vh-palette').innerHTML=palette.map(([g,items])=>`<div class="vh-palette-group" aria-label="${esc(g)}">${items.map(([name,type])=>`<button type="button" class="vh-palette-item" draggable="true" data-add-type="${esc(type)}" data-add-name="${esc(name)}">${type==='boundary'?'<svg viewBox="0 0 64 40"><circle cx="31" cy="20" r="13" fill="white" stroke="#314b5b" stroke-width="2"/><path d="M24 20h14m-5-5 5 5-5 5" fill="none" stroke="#1686a0" stroke-width="2"/></svg>':type==='stream'||type==='energy'?`<svg viewBox="0 0 64 40"><path d="M8 20h44m-8-8 8 8-8 8" fill="none" stroke="${type==='energy'?'#d09444':'#1686a0'}" stroke-width="2.5"/></svg>`:itemSVG(type)}<span>${esc(name)}</span></button>`).join('')}</div>`).join('');$('#vh-palette').querySelectorAll('[data-add-type]').forEach(b=>{b.onclick=()=>paletteAction(b.dataset.addType,b.dataset.addName);b.ondragstart=e=>{e.dataTransfer.setData('text/plain',JSON.stringify({type:b.dataset.addType,name:b.dataset.addName}));e.dataTransfer.effectAllowed='copy';};});}
+function paletteAction(type,name){if(type==='stream'||type==='energy'){app.linkKind=type==='energy'?'energy':'material';$('#vh-link-kind').value=app.linkKind;startLink();return;}if(type==='boundary'){const sub=prompt('Boundary label','New feed');if(sub===null)return;const n=mkNode('user_'+Date.now(),sub,'boundary',{boundaryType:/product|outlet/i.test(sub)?'product':'feed',origin:'user'});n.x=viewBox.x+viewBox.w/2;n.y=viewBox.y+viewBox.h/2;sheet().nodes.push(n);selectNode(n.uid);remember();return;}addUserEquipment(name,type);}
+function addUserEquipment(name,type){const s=sheet(),n=mkNode('user_'+Date.now()+'_'+Math.floor(Math.random()*999),name,type,{origin:'user',kind:type,tag:'USER-DEFINED',params:{}});n.x=viewBox.x+viewBox.w/2-75;n.y=viewBox.y+viewBox.h/2-56;s.nodes.push(n);selectNode(n.uid);remember();}
+function startLink(){app.linking=true;app.linkStart=null;app.linkKind=$('#vh-link-kind').value;$('#vh-connect-banner').classList.add('show');$('#vh-connect').classList.add('active');}
+function endLink(){app.linking=false;app.linkStart=null;$('#vh-connect-banner').classList.remove('show');$('#vh-connect').classList.remove('active');drawGraph();}
+function connectTo(uid){const s=sheet();if(!app.linkStart){app.linkStart=uid;drawGraph();return;}if(app.linkStart===uid){toast('Choose a different destination node.');return;}const edge=mkEdge(app.linkStart,uid,app.linkKind,{confidence:'User-defined'});const num=s.edges.filter(e=>e.kind===app.linkKind).length+1;edge.tag='USER-'+({material:'M',energy:'E',recycle:'R'}[app.linkKind]||'M')+'-'+String(num).padStart(3,'0');edge.sourceFeed=s.nodes.find(n=>n.uid===edge.fromId)?.boundaryType==='feed';if(edge.sourceFeed)edge.props=newStreamProps();s.edges.push(edge);endLink();selectEdge(edge.id);runCase(false);remember();}
+const svg=$('#vh-svg');
+svg.addEventListener('click',e=>{const node=e.target.closest('[data-node-id]'),edge=e.target.closest('[data-edge-id]');if(node){const id=node.dataset.nodeId;if(app.linking){connectTo(id);return;}if(pointer?.moved)return;selectNode(id);return;}if(edge){if(app.linking)return;selectEdge(edge.dataset.edgeId);return;}if(!app.linking&&e.target.closest('[data-canvas-bg]')){app.selection=null;renderAll();}});
+function svgPoint(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const node=e.target.closest('[data-node-id]');if(node){const p=svgPoint(e);pointer={type:'node',id:node.dataset.nodeId,start:p,last:p,moved:false};}else if(e.target.closest('[data-canvas-bg]')||e.target===svg){const p=svgPoint(e);pointer={type:'pan',start:p,last:p,moved:false};}if(pointer){svg.setPointerCapture(e.pointerId);e.preventDefault();}});
+svg.addEventListener('pointermove',e=>{if(!pointer)return;const p=svgPoint(e),dx=p.x-pointer.last.x,dy=p.y-pointer.last.y;if(Math.hypot(p.x-pointer.start.x,p.y-pointer.start.y)>3)pointer.moved=true;if(pointer.type==='node'&&pointer.moved){const n=sheet().nodes.find(x=>x.uid===pointer.id);if(n){n.x+=dx;n.y+=dy;drawGraph();}}else if(pointer.type==='pan'){viewBox.x-=dx;viewBox.y-=dy;svg.setAttribute('viewBox',`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`);}pointer.last=p;});
+svg.addEventListener('pointerup',()=>{if(pointer?.moved)remember();pointer=null;});
+svg.addEventListener('wheel',e=>{e.preventDefault();const p=svgPoint(e),scale=e.deltaY>0?1.12:.89;viewBox={x:p.x-(p.x-viewBox.x)*scale,y:p.y-(p.y-viewBox.y)*scale,w:viewBox.w*scale,h:viewBox.h*scale};svg.setAttribute('viewBox',`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`);},{passive:false});
+svg.addEventListener('dragover',e=>e.preventDefault());
+svg.addEventListener('drop',e=>{e.preventDefault();try{const d=JSON.parse(e.dataTransfer.getData('text/plain'));const p=svgPoint(e);if(d.type==='stream'||d.type==='energy'){app.linkKind=d.type==='energy'?'energy':'material';$('#vh-link-kind').value=app.linkKind;startLink();return;}if(d.type==='boundary'){const n=mkNode('user_'+Date.now(),d.name,'boundary',{boundaryType:'feed',origin:'user'});n.x=p.x;n.y=p.y;sheet().nodes.push(n);selectNode(n.uid);return;}const n=mkNode('user_'+Date.now()+'_'+Math.floor(Math.random()*999),d.name,d.type,{origin:'user',kind:d.type,tag:'USER-DEFINED'});n.x=p.x-nodeW/2;n.y=p.y-nodeH/2;sheet().nodes.push(n);selectNode(n.uid);remember();}catch(err){}});
+function field(label,keyName,val,unit,step='any'){return`<div class="vh-prop-field"><label>${esc(label)}${unit?' · '+esc(unit):''}</label><input type="number" data-prop="${esc(keyName)}" value="${val===null||val===undefined?'':esc(val)}" step="${step}"></div>`;}
+function addInputHandlers(root,fn){root.querySelectorAll('[data-prop]').forEach(i=>i.addEventListener('change',()=>{const v=i.value===''?null:Number(i.value);if(v!==null&&!Number.isFinite(v))return;fn(i.dataset.prop,v);}));}
+function renderEquipmentProps(n){
+ const a=sourceAsset(n),s=sheet(),params=(s.params[n.uid]||{}),asset=a||null;
+ const top=`<div class="vh-prop-head"><strong>${esc(n.name)}</strong><small>${asset?'Model-derived equipment group':'User-defined flowsheet equipment'} · ${esc(n.type==='boundary'?'Boundary node':categoryOf(asset||{name:n.name,id:n.uid,type:n.kind||n.type,zoneId:s.zoneId}))}</small></div>`;
+ if(n.type==='boundary'){const incoming=s.edges.filter(e=>e.toId===n.uid),outgoing=s.edges.filter(e=>e.fromId===n.uid);$('#vh-props').innerHTML=top+`<div class="vh-note">Boundary labels are conceptual. They do not identify verified plant tie-ins.</div><table class="vh-info-table"><tr><td>Boundary type</td><td>${esc(n.boundaryType||'user-defined')}</td></tr><tr><td>Topology basis</td><td>${esc(n.origin==='model'?'Model-derived':'Engineering-inferred / user-defined')}</td></tr><tr><td>Incoming links</td><td>${incoming.length}</td></tr><tr><td>Outgoing links</td><td>${outgoing.length}</td></tr></table><div class="vh-actions"><button id="vh-delete-node">Remove from flowsheet</button></div>`;$('#vh-delete-node').onclick=()=>removeNode(n.uid);return;}
+ const loc=asset?.center||[],defs=asset?`<table class="vh-info-table"><tr><td>Model group</td><td>${esc(asset.name)}</td></tr><tr><td>Model group ID</td><td>${esc(asset.id)}</td></tr><tr><td>Area / zone</td><td>${esc(zoneName(asset.zoneId))} · ${asset.zoneNumber}</td></tr><tr><td>Suggested class</td><td>${esc(categoryOf(asset))}</td></tr><tr><td>GLB center (x/y/z)</td><td>${loc.map(x=>fmt(x,2)).join(' / ')}</td></tr><tr><td>Mesh nodes</td><td>${esc(asset.meshCount)}</td></tr><tr><td>Source basis</td><td>${esc(asset.identificationBasis||'GLB model inventory')}</td></tr><tr><td>Source tag</td><td>${esc(asset.tagNumber||'Not provided')}</td></tr><tr><td>Operating data</td><td>${esc(asset.engineeringDataStatus||'Not provided by source model')}</td></tr></table>`:`<table class="vh-info-table"><tr><td>Item origin</td><td>User-defined</td></tr><tr><td>Flowsheet</td><td>${esc(s.name)}</td></tr><tr><td>Type label</td><td>${esc(n.kind||n.type)}</td></tr></table>`;
+ const ins= n.kind==='pump'||symbolType(asset||{name:n.name,id:n.uid,type:n.kind})==='pump'?field('Pressure rise','pressureRise',params.pressureRise,'bar',.1)+field('Efficiency','efficiency',params.efficiency,'%',1):
+  ['heater','exchanger'].includes(symbolType(asset||{name:n.name,id:n.uid,type:n.kind}))?field('Outlet temperature','outletTemperature',params.outletTemperature,'°C',1)+field('Pressure change','pressureChange',params.pressureChange,'bar',.1):
+  field('Pressure change','pressureChange',params.pressureChange,'bar',.1)+field('Outlet temperature','outletTemperature',params.outletTemperature,'°C',1);
+  const pumpMode=n.kind==='pump'||symbolType(asset||{name:n.name,id:n.uid,type:n.kind})==='pump',inFlow=s.edges.filter(e=>e.toId===n.uid&&e.kind!=='energy').reduce((v,e)=>v+(Number(e.props?.massFlow)||0),0),inDensity=s.edges.find(e=>e.toId===n.uid&&e.kind!=='energy')?.props?.density||750,eff=Number(params.efficiency)/100,pumpKW=pumpMode&&params.pressureRise!=null&&eff>0?(inFlow/3600/inDensity*Number(params.pressureRise)*100000/eff/1000):null;
+  const performance=pumpMode?`<div class="vh-prop-section">SIMPLIFIED PUMP ESTIMATE</div><div class="vh-note">${pumpKW===null?'Enter pressure rise and efficiency to calculate an illustrative hydraulic power estimate.':`Hydraulic power estimate: ${fmt(pumpKW,3)} kW · uses mass flow, density, pressure rise and efficiency.`} Not a vendor-rated or operating value.</div>`:'';
+  $('#vh-props').innerHTML=top+`<div class="vh-prop-section">SOURCE RECORD</div>${defs}<div class="vh-prop-section">OPTIONAL TEACHING PARAMETERS</div><div class="vh-note">Blank means no equipment parameter was supplied. Enter a value to test a simplified effect; these are not operating recommendations.</div><div class="vh-prop-grid">${ins}</div>${performance}<div class="vh-actions"><button id="vh-locate-3d">Locate in 3D</button><button id="vh-delete-node">Remove from flowsheet</button></div><div class="vh-prop-section">CONNECTED STREAMS</div>${renderConnectionList(n.uid,s)}`;
+ addInputHandlers($('#vh-props'),(keyName,v)=>{s.params[n.uid]=s.params[n.uid]||{};s.params[n.uid][keyName]=v;app.status='Inputs changed · run case';app.convergence='Pending';remember();updateStatus();});
+ $('#vh-delete-node').onclick=()=>removeNode(n.uid);$('#vh-locate-3d').onclick=()=>asset?open3d(asset.zoneId,asset.id):toast('This is a user-defined item without a 3D model link.');
+}
+function renderConnectionList(uid,s){const links=s.edges.filter(e=>e.fromId===uid||e.toId===uid);return links.length?`<table class="vh-info-table">${links.map(e=>`<tr><td>${e.fromId===uid?'OUT':'IN'} · ${esc(e.kind)}</td><td><button type="button" data-edge-select="${esc(e.id)}">${esc(e.tag)}</button></td></tr>`).join('')}</table>`:'<div class="vh-note">No streams connected.</div>';}
+function renderStreamProps(e){
+ const s=sheet(),a=s.nodes.find(n=>n.uid===e.fromId),b=s.nodes.find(n=>n.uid===e.toId);
+ if(e.kind==='energy'){$('#vh-props').innerHTML=`<div class="vh-prop-head"><strong>${esc(e.tag)}</strong><small>Energy stream · ${esc(e.confidence)}</small></div><div class="vh-note">Energy connections are conceptual and do not carry material-balance flow. No utility duty is specified in the source model.</div><table class="vh-info-table"><tr><td>From</td><td>${esc(a?.name)}</td></tr><tr><td>To</td><td>${esc(b?.name)}</td></tr><tr><td>Utility</td><td>${esc(e.label||'Unspecified service')}</td></tr></table><div class="vh-actions"><button id="vh-delete-edge">Delete stream</button></div>`;$('#vh-delete-edge').onclick=()=>removeEdge(e.id);return;}
+ const p=e.props||newStreamProps(),outCount=s.edges.filter(x=>x.fromId===e.fromId&&x.kind!=='energy').length;
+  $('#vh-props').innerHTML=`<div class="vh-prop-head"><strong>${esc(e.tag||'Untagged stream')}</strong><small>${esc(e.kind)} stream · ${esc(e.confidence||'User-defined')}</small></div><div class="vh-note">Stream conditions below are editable teaching values. They are not measured or validated plant data. The default composition is a pseudo-component placeholder.</div><div class="vh-prop-section">CONNECTIONS</div><table class="vh-info-table"><tr><td>From</td><td>${esc(a?.name||'Missing node')}</td></tr><tr><td>To</td><td>${esc(b?.name||'Missing node')}</td></tr><tr><td>Provenance</td><td>${esc(e.confidence||'User-defined')}</td></tr></table><div class="vh-prop-section">CONDITIONS</div><div class="vh-prop-grid">${field('Temperature','temperature',p.temperature,'°C',1)}${field('Pressure','pressure',p.pressure,'barg',.1)}${field('Mass flow','massFlow',p.massFlow,'kg/h',1)}${field('Molecular weight','molecularWeight',p.molecularWeight,'kg/kmol',.1)}${field('Density','density',p.density,'kg/m³',1)}${field('Vapor fraction','vaporFraction',p.vaporFraction,'0–1',.01)}${field('Heat capacity','cp',p.cp,'kJ/kg·K',.01)}${field('Enthalpy','enthalpy',p.enthalpy,'kJ/kg',1)}${field('Outlet weighting','share',e.share*100,'% · normalized',1)}</div><div class="vh-prop-section">DERIVED FLOW BASIS</div><table class="vh-info-table"><tr><td>Molar flow estimate</td><td>${fmt((Number(p.massFlow)||0)/(Number(p.molecularWeight)||1),3)} kmol/h</td></tr><tr><td>Volume flow estimate</td><td>${fmt((Number(p.massFlow)||0)/(Number(p.density)||1),3)} m³/h</td></tr></table><div class="vh-prop-section">COMPOSITION · MOL %</div><div id="vh-composition"></div><div class="vh-actions"><select id="vh-add-component">${components.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button id="vh-add-comp">Add component</button><button id="vh-delete-edge">Remove stream</button></div><div class="vh-note">Component percentages are user-defined. They are not a laboratory assay; composition closure is shown for transparency.</div>`;
+  addInputHandlers($('#vh-props'),(k,v)=>{e.props=e.props||newStreamProps();if(k==='share')e.share=Math.max(0,Math.min(100,Number(v)||0))/100;else e.props[k]=v;if(k==='massFlow'||k==='molecularWeight')p.molarFlow=(Number(p.massFlow)||0)/Math.max(.001,Number(p.molecularWeight)||120);if(k==='massFlow'||k==='density')p.volumeFlow=(Number(p.massFlow)||0)/Math.max(.001,Number(p.density)||750);if(k==='temperature'||k==='cp')p.enthalpy=(Number(p.temperature)||0)*(Number(p.cp)||2.1);e.overridden=true;e.confidence='User-defined / simulated';app.status='Stream input changed · run case';app.convergence='Pending';renderAll();remember();});
+ const comp=$('#vh-composition'),composition=p.composition||{'Petroleum pseudo-component':100};comp.innerHTML=Object.entries(composition).map(([name,value])=>`<div class="vh-prop-grid" style="margin:4px 0"><div class="vh-prop-field"><label>${esc(name)} · mol %</label><input type="number" min="0" max="100" step=".1" data-comp="${esc(name)}" value="${esc(value)}"></div><button type="button" data-remove-comp="${esc(name)}" style="align-self:center">×</button></div>`).join('')+`<div class="vh-note">Total composition: ${fmt(Object.values(composition).reduce((n,x)=>n+Number(x||0),0),1)} mol %</div>`;
+ comp.querySelectorAll('[data-comp]').forEach(i=>i.onchange=()=>{p.composition[i.dataset.comp]=Math.max(0,Number(i.value)||0);e.overridden=true;e.confidence='User-defined / simulated';renderStreamProps(e);remember();});
+ comp.querySelectorAll('[data-remove-comp]').forEach(b=>b.onclick=()=>{delete p.composition[b.dataset.removeComp];renderStreamProps(e);remember();});
+ $('#vh-add-comp').onclick=()=>{const c=$('#vh-add-component').value;p.composition=p.composition||{};if(!(c in p.composition))p.composition[c]=0;renderStreamProps(e);remember();};
+ $('#vh-delete-edge').onclick=()=>removeEdge(e.id);
+}
+function renderProps(){const sel=currentSelection();if(!sel){$('#vh-props').innerHTML='<div class="vh-prop-head"><strong>Properties</strong><small>Select a model group, flowsheet item or stream.</small></div><div class="vh-note">Model-derived fields are separated from inferred topology and simulated teaching inputs.</div><div class="vh-prop-section">CASE BASIS</div><table class="vh-info-table"><tr><td>Model groups</td><td>155</td></tr><tr><td>Model zones</td><td>39</td></tr><tr><td>Live data</td><td>None</td></tr><tr><td>Thermodynamic package</td><td>Not implemented</td></tr></table>';return;}if(app.selection.type==='edge')renderStreamProps(sel);else renderEquipmentProps(sel);$('#vh-props').querySelectorAll('[data-edge-select]').forEach(b=>b.onclick=()=>selectEdge(b.dataset.edgeSelect));}
+function removeNode(uid){const s=sheet();s.nodes=s.nodes.filter(n=>n.uid!==uid);s.edges=s.edges.filter(e=>e.fromId!==uid&&e.toId!==uid);app.selection=null;app.status='Flowsheet item removed';app.convergence='Pending';renderAll();remember();}
+function removeEdge(id){const s=sheet();s.edges=s.edges.filter(e=>e.id!==id);app.selection=null;app.status='Stream removed';app.convergence='Pending';renderAll();remember();}
+function drawResults(){const r=app.lastResult;$('#vh-results').innerHTML=`<h2 class="vh-view-title">Calculation results · ${esc(sheet().name)}</h2><div class="vh-note">This is an educational, simplified network calculation. No EOS, validated refinery model, dynamic solver or plant measurement connection is present. Verify every inferred topology and input before any engineering use.</div><div class="vh-card-grid"><div class="vh-card"><small>Solver state</small><strong style="font-size:14px">${esc(app.status)}</strong><span>Iterative material-flow propagation · max 40 iterations</span></div><div class="vh-card"><small>Convergence</small><strong style="font-size:14px">${esc(app.convergence)}</strong><span>Mass-flow tolerance: 0.0001 kg/h</span></div><div class="vh-card"><small>Feed mass flow</small><strong>${r?fmt(r.feed,1):'—'} kg/h</strong><span>Assumed / user-defined input</span></div><div class="vh-card"><small>Product mass flow</small><strong>${r?fmt(r.product,1):'—'} kg/h</strong><span>Calculated in current flowsheet</span></div><div class="vh-card"><small>Mass balance closure</small><strong>${r?fmt(r.closure,3):'—'} kg/h</strong><span>${r?esc(r.balanceText):'Run the simplified case to calculate'}</span></div><div class="vh-card"><small>Last run</small><strong style="font-size:13px">${r?new Date(r.time).toLocaleTimeString():'Not run'}</strong><span>Browser-local time</span></div></div><div class="vh-prop-section">UNIT DUTY ESTIMATES</div>${r?.duties?.length?`<table class="vh-info-table">${r.duties.map(x=>`<tr><td>${esc(x.name)}</td><td>${fmt(x.kw,3)} kW · Cp basis ${fmt(x.cp,2)} kJ/kg·K</td></tr>`).join('')}</table>`:'<div class="vh-note">No heater / exchanger duty can be calculated until a connected stream and outlet-temperature input are provided.</div>'}<div class="vh-actions"><button id="vh-results-run">Run case</button><button id="vh-results-export">Export result CSV</button></div>`;$('#vh-results-run').onclick=()=>runCase();$('#vh-results-export').onclick=exportCSV;}
+function renderRegister(){const q=app.query.toLowerCase(),list=assets.filter(a=>(a.name+' '+a.id+' '+a.type+' '+zoneName(a.zoneId)+' '+categoryOf(a)).toLowerCase().includes(q));$('#vh-register').innerHTML=`<h2 class="vh-view-title">Equipment register · ${assets.length} model-derived groups</h2><div class="vh-note">Each record represents a named group in the source GLB model. A group is not necessarily one physical item; tags, datasheets and operating conditions are not provided in the source.</div><input class="vh-search" id="vh-register-search" placeholder="Filter equipment, zone, type" value="${esc(app.query)}"><div class="vh-list">${list.map(a=>`<div class="vh-register-row" data-register-id="${esc(a.id)}"><span><strong>${esc(a.name)}</strong><small>${esc(zoneName(a.zoneId))} · GLB group ${esc(a.id)} · ${a.meshCount} mesh nodes</small></span><span class="vh-class">${esc(categoryOf(a))}</span></div>`).join('')}</div>`;$('#vh-register-search').oninput=e=>{app.query=e.target.value;renderRegister();};$('#vh-register').querySelectorAll('[data-register-id]').forEach(b=>b.onclick=()=>{const a=assets.find(x=>x.id===b.dataset.registerId);if(a){openSheet(a.zoneId);selectNode(a.id);}});}
+function renderMonitoring(){const s=sheet(),nodeAssets=s.nodes.filter(n=>n.assetId).map(n=>assets.find(a=>a.id===n.assetId)).filter(Boolean),r=app.lastResult;
+ const rows=nodeAssets.slice(0,16).map(a=>{const n=s.nodes.find(x=>x.assetId===a.id),p=s.params[n.uid]||{},v=p.outletTemperature;return`<tr><td>${esc(a.name)}</td><td>${esc(categoryOf(a))}</td><td>Not connected</td><td>${v==null?'—':fmt(v)+' °C · simulated'}</td><td><span style="color:#78858b">NO LIVE TAG</span></td></tr>`;}).join('');
+ const values=Array.from({length:48},(_,i)=>50+Math.sin(i*.32)*6+Math.cos(i*.12)*2),points=values.map((v,i)=>`${20+i*12},${145-v}`).join(' ');
+ $('#vh-monitor').innerHTML=`<h2 class="vh-view-title">Process Monitoring · ${esc(s.name)}</h2><div class="vh-note">Training / monitoring mock-up only. No SCADA, PLC or historian is connected. The chart is a deterministic synthetic demonstration, not historical operating data; status colors do not represent plant alarms.</div><div class="vh-card-grid"><div class="vh-card"><small>Process connection</small><strong style="font-size:14px;color:#737f85">Not connected</strong><span>No live measurements available</span></div><div class="vh-card"><small>Active model groups</small><strong>${nodeAssets.length}</strong><span>From the supplied zone inventory</span></div><div class="vh-card"><small>Calculation state</small><strong style="font-size:14px">${esc(app.status)}</strong><span>Local conceptual case</span></div><div class="vh-card"><small>Alarm summary</small><strong style="font-size:14px;color:#737f85">No live alarms</strong><span>No alarm system connection</span></div></div><div class="vh-prop-section">HISTORICAL TREND · SYNTHETIC SAMPLE</div><div style="display:flex;gap:6px;margin-bottom:6px"><select id="vh-trend-range"><option>1h</option><option>8h</option><option>24h</option></select><select id="vh-trend-var"><option>Temperature · illustrative index</option><option>Pressure · illustrative index</option><option>Flow · illustrative index</option></select></div><svg class="vh-trend" viewBox="0 0 620 170" role="img" aria-label="Synthetic trend sample"><path d="M20 145H600M20 30V145" fill="none" stroke="#cdd5d9"/><polyline points="${points}" fill="none" stroke="#428ca0" stroke-width="2"/><text x="24" y="20" fill="#7a878d" font-size="10">Deterministic demonstration values · no historian data</text></svg><div class="vh-prop-section">EQUIPMENT STATUS</div><table class="vh-info-table"><tr><td>Model group</td><td>Suggested class</td><td>Connection</td><td>Example parameter</td><td>Status</td></tr>${rows||'<tr><td colspan="5">No equipment groups in this sheet.</td></tr>'}</table><div class="vh-actions"><button id="vh-monitor-register">Open equipment register</button></div>`;
+ $('#vh-trend-range').value=app.trendRange;$('#vh-trend-range').onchange=e=>{app.trendRange=e.target.value;renderMonitoring();};$('#vh-monitor-register').onclick=()=>setMode('register');
+}
+function renderMode(){const center=$('#vh-center');center.dataset.mode=app.mode;document.querySelectorAll('#vh-toolbar [data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===app.mode));if(app.mode==='monitor')renderMonitoring();if(app.mode==='register')renderRegister();if(app.mode==='results')drawResults();if(app.mode==='flowsheet')drawGraph();}
+function renderAll(){groupTree();renderSheetTabs();renderMode();renderProps();updateStatus();$('#vh-case-title').textContent='Varnholt teaching case';}
+function setMode(mode){app.mode=mode;app.selection=null;renderAll();remember();}
+function infoPanel(type){app.mode='results';renderAll();const label=type==='components'?`Component list · ${components.join(' · ')}`:'Property basis: no equation of state or external thermodynamic package is installed. Temperature, pressure and flow propagation is a simple editable teaching calculation.';toast(label);}
+function appendItem(name,type){const n=mkNode('user_'+Date.now()+'_'+Math.floor(Math.random()*999),name,type,{origin:'user',kind:type,tag:'USER-DEFINED'});n.x=viewBox.x+viewBox.w/2-75;n.y=viewBox.y+viewBox.h/2-56;sheet().nodes.push(n);return n;}
+function addSheet(){const id='user_'+Date.now(),s={id,name:'New flowsheet',zoneId:null,nodes:[],edges:[],params:{},status:'Not solved',message:'User-created blank flowsheet.',version:1};app.sheets.push(s);app.openSheetIds.push(id);app.currentSheetId=id;app.selection=null;renderAll();remember();}
+function copySheet(){const old=sheet(),copy=JSON.parse(JSON.stringify(old));copy.id='user_'+Date.now();copy.name='Copy of '+old.name;copy.nodes=copy.nodes.map(n=>({...n,uid:n.uid+'_copy'}));const map=new Map(copy.nodes.map((n,i)=>[old.nodes[i].uid,n.uid]));copy.edges=copy.edges.map(e=>({...e,id:'e_'+Math.random().toString(36).slice(2,10),fromId:map.get(e.fromId)||e.fromId,toId:map.get(e.toId)||e.toId,tag:e.tag+'-COPY'}));app.sheets.push(copy);app.openSheetIds.push(copy.id);app.currentSheetId=copy.id;app.selection=null;renderAll();remember();}
+function runCase(announce=true){
+ const s=sheet(),es=s.edges.filter(e=>e.kind==='material'||e.kind==='recycle'),nodes=s.nodes,byId=new Map(nodes.map(n=>[n.uid,n])),tol=.0001,maxIter=40;let converged=false,iterations=0;
+ // Seed feed boundary streams; downstream material states are calculated by flow propagation.
+ es.forEach(e=>{if(e.sourceFeed||byId.get(e.fromId)?.boundaryType==='feed'){e.sourceFeed=true;e.props=e.props||newStreamProps();}else if(!e.overridden){e.props=e.props||newStreamProps();e.props.massFlow=0;}});
+ for(let it=0;it<maxIter;it++){
+  let maxDelta=0;
+  for(const n of nodes){
+   if(n.boundaryType==='feed'||n.boundaryType==='product'||n.boundaryType==='utility')continue;
+   const inc=es.filter(e=>e.toId===n.uid),out=es.filter(e=>e.fromId===n.uid&&!e.overridden);
+   if(!inc.length||!out.length)continue;
+   const total=inc.reduce((v,e)=>v+Math.max(0,Number(e.props?.massFlow)||0),0);if(total<=0)continue;
+   const avg=(field)=>inc.reduce((v,e)=>v+(Number(e.props?.[field])||0)*(Math.max(0,Number(e.props?.massFlow)||0)/total),0);
+   const inProps={temperature:avg('temperature'),pressure:avg('pressure'),massFlow:total,molecularWeight:avg('molecularWeight')||120,density:avg('density')||750,vaporFraction:avg('vaporFraction'),enthalpy:avg('enthalpy'),cp:avg('cp')||2.1,composition:{}};
+   for(const e of inc){const w=(Number(e.props?.massFlow)||0)/total;for(const [c,v] of Object.entries(e.props?.composition||{}))inProps.composition[c]=(inProps.composition[c]||0)+Number(v||0)*w;}
+   const weights=out.map(e=>Math.max(0,Number(e.share)||0)),sum=weights.reduce((x,y)=>x+y,0)||out.length,params=s.params[n.uid]||{};
+   for(let j=0;j<out.length;j++){
+    const e=out[j],share=weights[j]||(!weights.some(Boolean)?1:0);const f=total*(share/(sum||out.length)),p={...inProps,massFlow:f,composition:{...inProps.composition}};
+    if(params.pressureRise!=null&&Number.isFinite(Number(params.pressureRise)))p.pressure+=Number(params.pressureRise);
+    if(params.pressureChange!=null&&Number.isFinite(Number(params.pressureChange)))p.pressure+=Number(params.pressureChange);
+    if(params.outletTemperature!=null&&Number.isFinite(Number(params.outletTemperature)))p.temperature=Number(params.outletTemperature);
+    const old=Number(e.props?.massFlow)||0;maxDelta=Math.max(maxDelta,Math.abs(f-old));e.props=p;
+   }
+  }
+  iterations=it+1;if(maxDelta<tol){converged=true;break;}
+ }
+ const feeds=es.filter(e=>e.sourceFeed).reduce((x,e)=>x+(Number(e.props?.massFlow)||0),0);
+ const products=es.filter(e=>byId.get(e.toId)?.boundaryType==='product').reduce((x,e)=>x+(Number(e.props?.massFlow)||0),0);
+ const closure=feeds-products,hasFeed=es.some(e=>e.sourceFeed),hasProduct=es.some(e=>byId.get(e.toId)?.boundaryType==='product');
+ const duties=[];for(const n of nodes){const params=s.params[n.uid]||{},inEdges=es.filter(e=>e.toId===n.uid),outEdges=es.filter(e=>e.fromId===n.uid);if(params.outletTemperature==null||!inEdges.length||!outEdges.length)continue;const mass=outEdges.reduce((x,e)=>x+(Number(e.props?.massFlow)||0),0),cp=outEdges[0]?.props?.cp||2.1,tin=inEdges.reduce((x,e)=>x+(Number(e.props?.temperature)||0),0)/inEdges.length;duties.push({name:n.name,kw:mass*cp*(Number(params.outletTemperature)-tin)/3600,cp});}
+ app.status=converged?'Converged · simplified':'Not converged / incomplete';
+ app.convergence=converged?`Converged in ${iterations} iteration${iterations===1?'':'s'}`:`Stopped at ${maxIter} iterations`;
+ const ok=hasFeed&&hasProduct&&Math.abs(closure)<Math.max(.01,feeds*.0001);
+ app.lastResult={feed:feeds,product:products,closure,iterations,time:Date.now(),duties,balanceText:!hasFeed?'No feed boundary is connected.':!hasProduct?'No product boundary is connected.':ok?'Feed / product mass closure within the simple tolerance.':'Check outlet shares and overridden stream values.',balanceOk:ok};
+ if(!hasFeed||!hasProduct){app.convergence='Topology incomplete';app.status='Not solved · add feed and product boundaries';}
+ renderAll();remember();if(announce)toast(app.status+' · '+app.convergence);
+}
+function download(name,blob){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportCSV(){const s=sheet(),rows=[['Flowsheet',s.name],['Data basis','Conceptual / educational; not plant measurements'],['Stream tag','Kind','From','To','Temperature °C','Pressure barg','Mass flow kg/h','Molar flow kmol/h','Molecular weight kg/kmol','Density kg/m3','Vapor fraction','Enthalpy kJ/kg','Composition mol %','Provenance']];s.edges.forEach(e=>{const a=s.nodes.find(n=>n.uid===e.fromId),b=s.nodes.find(n=>n.uid===e.toId),p=e.props||{};if(e.kind==='energy'){rows.push([e.tag,e.kind,a?.name,b?.name,'','','','','','','','','',e.confidence]);return;}rows.push([e.tag,e.kind,a?.name,b?.name,p.temperature,p.pressure,p.massFlow,p.molarFlow,p.molecularWeight,p.density,p.vaporFraction,p.enthalpy,Object.entries(p.composition||{}).map(([k,v])=>`${k}:${v}`).join('; '),e.confidence]);});const csv=rows.map(r=>r.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n');download('varnholt-'+s.id+'-streams.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}));}
+function exportReport(){const s=sheet(),r=app.lastResult,rows=[['Varnholt conceptual simulation report'],['Flowsheet',s.name],['Status',app.status],['Convergence',app.convergence],['Model groups',s.nodes.filter(n=>n.origin==='model').length],['Streams',s.edges.length],['Feed flow kg/h',r?.feed??'not run'],['Product flow kg/h',r?.product??'not run'],['Balance closure kg/h',r?.closure??'not run'],['Important limitation','Not a live control system, as-built P&ID or rigorous thermodynamic model']];download('varnholt-case-report.csv',new Blob([rows.map(r=>r.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}));}
+function exportSVG(){const cloned=svg.cloneNode(true);cloned.setAttribute('xmlns','http://www.w3.org/2000/svg');cloned.setAttribute('width',viewBox.w);cloned.setAttribute('height',viewBox.h);const source=new XMLSerializer().serializeToString(cloned);download('varnholt-'+sheet().id+'.svg',new Blob([source],{type:'image/svg+xml;charset=utf-8'}));}
+function exportPNG(){const cloned=svg.cloneNode(true);cloned.setAttribute('xmlns','http://www.w3.org/2000/svg');cloned.setAttribute('width',viewBox.w*2);cloned.setAttribute('height',viewBox.h*2);const blob=new Blob([new XMLSerializer().serializeToString(cloned)],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=viewBox.w*2;c.height=viewBox.h*2;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b&&download('varnholt-'+sheet().id+'.png',b),'image/png');URL.revokeObjectURL(url);};img.src=url;}
+function saveCase(){remember();toast('Case saved locally in this browser.');}
+function restoreCase(){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(!saved){toast('No local saved case was found.');return;}location.reload();}catch(e){toast('Saved case could not be restored.');}}
+function toast(text){const old=$('#vh-toast');if(old)old.remove();const el=document.createElement('div');el.id='vh-toast';el.textContent=text;Object.assign(el.style,{position:'fixed',zIndex:'500100',top:'82px',left:'50%',transform:'translateX(-50%)',padding:'8px 12px',background:'#213e4d',color:'#fff',border:'1px solid #6b9aab',borderRadius:'4px',fontSize:'11px',boxShadow:'0 3px 12px #0003'});document.body.appendChild(el);setTimeout(()=>el.remove(),3000);}
+function open3d(zoneId,groupId){document.body.classList.remove('vh-start-workbench','vh-in-legacy','vh-in-pid');document.body.classList.add('vh-in-3d');window.dispatchEvent(new Event('resize'));setTimeout(()=>{window.dispatchEvent(new Event('resize'));if(window.selectZone&&zoneId&&groupId)window.selectZone(zoneId,groupId,true);else if(!window.refineryBridge?.root)toast('3D model is loading. Select Locate in 3D again when it is ready.');},450);}
+function openWorkbench(){document.body.classList.remove('vh-start-workbench','vh-in-legacy','vh-in-3d');document.body.classList.add('vh-in-pid');window.dispatchEvent(new Event('resize'));}
+function backTo3D(){document.body.classList.remove('vh-in-pid','vh-in-legacy','vh-start-workbench');document.body.classList.add('vh-in-3d');window.dispatchEvent(new Event('resize'));}
+function backToWorkspace(){document.body.classList.remove('vh-in-3d','vh-in-legacy');document.body.classList.add('vh-in-pid');$('#pidModal')?.classList.remove('open');window.dispatchEvent(new Event('resize'));}
+function openLegacy(){document.body.classList.remove('vh-in-pid','vh-in-3d');document.body.classList.add('vh-in-legacy');app.allowOldPid=true;$('#pidBtn')?.click();setTimeout(()=>window.dispatchEvent(new Event('resize')),100);}
+function renderMode(){const center=$('#vh-center');center.dataset.mode=app.mode;document.querySelectorAll('#vh-toolbar [data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===app.mode));if(app.mode==='monitor')renderMonitoring();if(app.mode==='register')renderRegister();if(app.mode==='results')drawResults();if(app.mode==='flowsheet')drawGraph();}
+function renderAll(){groupTree();renderSheetTabs();renderMode();renderProps();updateStatus();$('#vh-case-title').textContent='Varnholt teaching case';}
+$('#vh-search').oninput=e=>{app.query=e.target.value;groupTree();};
+document.querySelectorAll('#vh-toolbar [data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+document.querySelectorAll('#vh-ribbon [data-ribbon]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#vh-ribbon [data-ribbon]').forEach(x=>x.classList.toggle('active',x===b));
+ const act=b.dataset.ribbon;
+ if(act==='simulation'){runCase();return;}
+ if(act==='dynamics'){toast('Dynamic response is not implemented; this workspace is a steady-state teaching model.');return;}
+ if(act==='equipment'){setMode('register');return;}
+ if(act==='energy'||act==='results'){setMode('results');return;}
+ if(act==='reports'){exportReport();return;}
+ if(act==='streams'){const e=sheet().edges.find(x=>x.kind==='material');if(e)selectEdge(e.id);else toast('No material stream in active flowsheet.');return;}
+ if(act==='utilities'){const z=zones.find(x=>/utilities|cooling/i.test(x.id));if(z)openSheet(z.id);return;}
+ setMode('flowsheet');
+});
+$('#vh-connect').onclick=()=>app.linking?endLink():startLink();
+$('#vh-link-kind').onchange=e=>{app.linkKind=e.target.value;};
+$('#vh-run').onclick=()=>runCase();
+$('#vh-split-toggle').onclick=()=>{splitEnabled=!splitEnabled;$('#vh-split-toggle').classList.toggle('active',splitEnabled);$('#vh-split-toggle').textContent=splitEnabled?'Single view':'Split view';drawGraph();};
+$('#vh-fit').onclick=()=>{fitGraph();drawGraph();};
+$('#vh-zoom-in').onclick=()=>{viewBox={x:viewBox.x+viewBox.w*.05,y:viewBox.y+viewBox.h*.05,w:viewBox.w*.9,h:viewBox.h*.9};drawGraph();};
+$('#vh-zoom-out').onclick=()=>{viewBox={x:viewBox.x-viewBox.w*.05,y:viewBox.y-viewBox.h*.05,w:viewBox.w*1.1,h:viewBox.h*1.1};drawGraph();};
+$('#vh-add-sheet').onclick=addSheet;$('#vh-copy-sheet').onclick=copySheet;
+$('#vh-export-svg').onclick=exportSVG;$('#vh-export-png').onclick=exportPNG;$('#vh-export-csv').onclick=exportCSV;
+$('#vh-save').onclick=saveCase;$('#vh-restore').onclick=restoreCase;
+$('#vh-open-3d').onclick=()=>open3d();$('#vh-return').onclick=backTo3D;$('#vh-back-workbench').onclick=backToWorkspace;
+$('#vh-open-legacy').onclick=openLegacy;$('#vh-props-toggle').onclick=()=>$('#vh-props').classList.toggle('open');
+$('#vh-file-btn').onclick=()=>toast('Use Save case, Restore, SVG, PNG or CSV from the toolbar to manage this local case.');
+$('#pidClose')?.addEventListener('click',()=>{if(document.body.classList.contains('vh-in-legacy'))backToWorkspace();});
+$('#pidModal')?.addEventListener('click',e=>{if(e.target.id==='pidModal'&&document.body.classList.contains('vh-in-legacy'))backToWorkspace();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&app.linking){endLink();return;}if(e.key==='Escape'&&document.body.classList.contains('vh-in-legacy')){backToWorkspace();return;}if((e.key==='Delete'||e.key==='Backspace')&&app.selection&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();app.selection.type==='edge'?removeEdge(app.selection.id):removeNode(app.selection.id);}});
+window.addEventListener('beforeunload',remember);
+ $('#pidBtn')?.addEventListener('click',e=>{if(app.allowOldPid){app.allowOldPid=false;return;}e.preventDefault();e.stopImmediatePropagation();openWorkbench();},true);
+ document.body.classList.remove('vh-start-workbench','vh-in-pid','vh-in-legacy','vh-in-3d');
+renderPalette();if(app.currentSheetId){fitGraph();}renderAll();
+})();
+</script>
 
 </body></html>

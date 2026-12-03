@@ -1,6 +1,13 @@
 {
   "headers": [
     {
+      "source": "/refinery-v8-28044cf11f.glb.gz",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+        { "key": "Content-Type", "value": "application/gzip" }
+      ]
+    },
+    {
       "source": "/refinery-v8-7ebd12aeac.glb.gz",
       "headers": [
         {
